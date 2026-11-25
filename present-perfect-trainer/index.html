@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Present Perfect — тренажёр · Think 2, Unit 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1d2430;--muted:#667085;--line:#e3e7ef;--brand:#2f5bd3;--brand-soft:#eaf0ff;--ok:#0a9650;--ok-soft:#e6f6ee;--bad:#d92d20;--bad-soft:#fdecea;--warn:#b54708;--warn-soft:#fff4e5;--yel:#ffd23f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Unbounded,"Golos Text",system-ui,sans-serif;line-height:1.25;margin:0}
+.wrap{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+nav{background:#fff;border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+nav .logo{font-family:Unbounded,"Golos Text",system-ui,sans-serif;font-weight:700;font-size:17px;margin-bottom:4px}
+nav .sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+nav button.mod{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:10px 10px;border-radius:12px;cursor:pointer;font:inherit;font-size:14.5px;color:var(--ink)}
+nav button.mod:hover{background:var(--bg)}
+nav button.mod.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+nav .num{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-size:12.5px;font-weight:700;color:var(--muted)}
+nav button.on .num{background:var(--brand);color:#fff}
+nav .pr{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+nav .pr.done{color:var(--ok);font-weight:700}
+.total{margin-top:16px;padding:12px;border-radius:12px;background:var(--bg);font-size:13.5px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.reset{margin-top:10px;border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
+main{padding:28px clamp(16px,4vw,56px) 80px;max-width:940px}
+.kicker{color:var(--brand);font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+h2.title{font-size:clamp(22px,3vw,30px);margin-bottom:18px}
+.theory{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:22px}
+.theory h3{font-size:16px;margin:20px 0 8px}
+.theory h3:first-child{margin-top:0}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0;padding-left:22px}.theory li{margin:4px 0}
+.ex{background:var(--bg);border-left:4px solid var(--brand);border-radius:8px;padding:8px 12px;margin:8px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ex .en{font-weight:600}.ex .ru{color:var(--muted);font-size:14px}
+.say{border:0;background:var(--brand-soft);color:var(--brand);border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px;flex:0 0 30px}
+.say:hover{background:var(--brand);color:#fff}
+.key{background:var(--warn-soft);border:1px solid #fcd9a6;border-radius:12px;padding:12px 14px;margin:12px 0}
+.key b{color:var(--warn)}
+.formula{font-family:Unbounded,"Golos Text",system-ui,sans-serif;font-size:clamp(14px,2.2vw,18px);background:#fff8d6;border:2px dashed #e0b400;border-radius:14px;padding:12px 16px;text-align:center;margin:12px 0}
+.formula .p{display:inline-block;padding:2px 10px;border-radius:8px;margin:2px}
+.p1{background:#dbe6ff}.p2{background:#ffe2c2}.p3{background:#d8f3e3}.p4{background:#f1defa}
+table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+table.t th,table.t td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+table.t th{background:var(--bg);font-weight:600}
+td.no{color:var(--bad)}td.yes{color:var(--ok);font-weight:600}
+svg.tl{width:100%;height:auto;margin:6px 0 2px}
+.tasks-h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;margin:6px 0 12px}
+.tasks-h h3{font-size:18px}
+.tasks-h span{color:var(--muted);font-size:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;transition:border-color .2s}
+.item.ok{border-color:#9fdcbc}.item.bad{border-color:#f5b5ae}
+.q{font-weight:500;margin-bottom:10px}.q .n{color:var(--muted);font-weight:600;margin-right:6px}
+.q .prompt{display:block;margin-top:4px;font-weight:600;font-size:17px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font:inherit;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--brand)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input.inp{flex:1 1 280px;font:inherit;font-size:16.5px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;outline:none}
+input.inp:focus{border-color:var(--brand)}
+.btn{border:0;background:var(--brand);color:#fff;font:inherit;font-weight:600;padding:10px 16px;border-radius:12px;cursor:pointer}
+.btn.ghost{background:var(--bg);color:var(--ink);font-weight:500}
+.tiles,.built{display:flex;flex-wrap:wrap;gap:7px;min-height:46px;padding:8px;border-radius:12px}
+.built{background:var(--bg);border:1.5px dashed #c9d2e3;margin-bottom:8px}
+.tile{border:1.5px solid #c9d2e3;background:#fff;border-radius:10px;padding:6px 11px;cursor:pointer;font:inherit;font-weight:500}
+.tile:hover{border-color:var(--brand)}
+.built .tile{background:var(--brand-soft);border-color:#b8c9f5}
+.fb{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:15px;display:none}
+.fb.ok{display:block;background:var(--ok-soft);color:#05603a}
+.fb.bad{display:block;background:var(--bad-soft);color:#912018}
+.fb .ans{display:block;margin-top:4px;font-weight:600;color:var(--ink)}
+.nextmod{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.final{background:var(--card);border:2px solid var(--ok);border-radius:18px;padding:20px;margin-top:16px;display:none;text-align:center}
+.final big{font-family:Unbounded,"Golos Text",system-ui,sans-serif;font-size:34px;display:block}
+.chip{display:inline-block;background:var(--bg);border-radius:8px;padding:1px 8px;font-weight:600}
+.v3{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:10px 0}
+.v3 div{background:var(--bg);border-radius:10px;padding:8px 10px;display:flex;align-items:center;gap:8px}
+.v3 b{color:var(--brand)}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px}
+ nav .mods{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}nav button.mod{flex:0 0 auto;width:auto;white-space:nowrap}nav .pr{display:none}.total{margin-top:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="logo">Present Perfect</div>
+  <div class="sub">Think 2 · Unit 2 · тренажёр для самостоятельной работы</div>
+  <div class="mods" id="nav"></div>
+  <div class="total">Общий прогресс: <b id="totTxt">0 / 0</b><div class="bar"><i id="totBar"></i></div>
+  <button class="reset" id="reset">Начать заново</button></div>
+</nav>
+<main id="main"></main>
+</div>
+
+<script>
+/* ---------- озвучка ---------- */
+function say(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;
+ const v=s.getVoices().find(v=>/en-GB/i.test(v.lang))||s.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;s.speak(u);}catch(e){}}
+const S=(en,ru)=>`<div class="ex"><button class="say" data-say="${en.replace(/"/g,'&quot;')}" title="Послушать">🔊</button><span class="en">${en}</span>${ru?`<span class="ru">— ${ru}</span>`:''}</div>`;
+
+/* ---------- линия времени ---------- */
+function timeline(startLbl,midLbl,kind){
+ const pastX=110,nowX=560;
+ let seg='';
+ if(kind==='since') seg=`<circle cx="${pastX+90}" cy="60" r="9" fill="#2f5bd3"/><text x="${pastX+90}" y="100" text-anchor="middle" font-size="15" fill="#2f5bd3" font-weight="700">since ${startLbl}</text><text x="${pastX+90}" y="118" text-anchor="middle" font-size="12" fill="#667085">точка начала</text>`;
+ else if(kind==='for') seg=`<path d="M${pastX+90} 40 L${pastX+90} 32 L${nowX} 32 L${nowX} 40" fill="none" stroke="#e07b00" stroke-width="2.5"/><text x="${(pastX+90+nowX)/2}" y="24" text-anchor="middle" font-size="15" fill="#e07b00" font-weight="700">for ${startLbl}</text><text x="${(pastX+90+nowX)/2}" y="112" text-anchor="middle" font-size="12" fill="#667085">длина отрезка</text>`;
+ else seg=`<text x="${pastX+90}" y="100" text-anchor="middle" font-size="14" fill="#2f5bd3" font-weight="600">${startLbl}</text>`;
+ return `<svg class="tl" viewBox="0 0 680 130" role="img" aria-label="линия времени">
+ <line x1="20" y1="60" x2="650" y2="60" stroke="#c9d2e3" stroke-width="3"/>
+ <polygon points="650,52 668,60 650,68" fill="#c9d2e3"/>
+ <text x="30" y="88" font-size="13" fill="#667085">прошлое</text>
+ <rect x="${pastX+90}" y="52" width="${nowX-pastX-90}" height="16" rx="8" fill="#ffd23f" opacity=".85"/>
+ ${seg}
+ <line x1="${nowX}" y1="38" x2="${nowX}" y2="82" stroke="#d92d20" stroke-width="3"/>
+ <text x="${nowX}" y="100" text-anchor="middle" font-size="15" fill="#d92d20" font-weight="700">NOW</text>
+ <text x="${nowX}" y="118" text-anchor="middle" font-size="12" fill="#667085">сейчас</text>
+ <text x="${(pastX+90+nowX)/2}" y="${kind==='for'?86:48}" text-anchor="middle" font-size="13" fill="#7a5b00">${midLbl}</text>
+ </svg>`;}
+
+/* ---------- модули ---------- */
+const MODS=[
+{id:'m1',title:'Как устроен Present Perfect',theory:`
+<h3>Зачем вообще это время</h3>
+<p>Сравни два предложения:</p>
+${S('I lived in Kazan for five years.','Я жил в Казани пять лет (и уже не живу).')}
+${S('I have lived in Moscow for five years.','Я живу в Москве пять лет (и сейчас живу).')}
+<p>В первом случае отрезок <b>закончился</b> в прошлом. Во втором он <b>начался в прошлом и тянется до сейчас</b>. Для англичанина это два разных времени. Present Perfect — это <b>мост между прошлым и «сейчас»</b>.</p>
+${timeline('2021','I have lived in Moscow…','plain')}
+<div class="key"><b>Почему мы ошибаемся.</b> По-русски мы говорим «я <u>живу</u> в Москве пять лет» — в настоящем времени. Русскому языку не важно, что отрезок начался в прошлом. Поэтому рука сама пишет <i>I live here for five years</i> — это ошибка. Английский требует показать, что отрезок <b>тянется из прошлого</b>.</div>
+<h3>Из чего собирается форма</h3>
+<p>Present Perfect всегда состоит из <b>двух частей</b>, и каждая делает свою работу:</p>
+<div class="formula"><span class="p p1">have / has</span> + <span class="p p2">V3</span></div>
+<ul>
+<li><b>have / has</b> — вспомогательный глагол. Он отвечает за «сейчас» и за то, <b>кто</b>. <span class="chip">I / you / we / they</span> → have, <span class="chip">he / she / it / John / my mum</span> → has.</li>
+<li><b>V3</b> (третья форма, причастие) — отвечает за <b>смысл</b>: что именно происходило. Правильные глаголы: +ed (<i>lived, worked, started</i>). Неправильные нужно знать: <i>been, had, known, taught, sung</i>.</li>
+</ul>
+<p><b>Откуда тут «have»?</b> Буквально: «я <i>имею</i> прожитыми пять лет в Москве». То есть у меня <b>сейчас на руках</b> результат прошлого. Именно have делает это время «настоящим».</p>
+<div class="key"><b>Ни одну часть нельзя пропустить.</b><br>
+<i>I lived here since 2020</i> — нет have → это прошлое, со since не работает.<br>
+<i>I have live here since 2020</i> — нет V3 → форма сломана.<br>
+<i>I <b>have lived</b> here since 2020</i> — обе части на месте ✓</div>
+<p>Короткие формы: <i>I have → I've, he has → he's, have not → haven't, has not → hasn't</i>.</p>
+${S("She's lived here since 2020.","Она живёт здесь с 2020 года.")}
+${S("We haven't seen him for a week.","Мы не видели его неделю.")}`,
+items:[
+{t:'choice',q:'Выбери вспомогательный глагол.',p:'My sister ___ lived in London since 2019.',o:['have','has','is'],a:1,why:['My sister = she, а для he/she/it нужен has.','Верно: my sister = she → has.','is не образует Present Perfect: нужно have/has + V3.']},
+{t:'choice',q:'Выбери вспомогательный глагол.',p:'My parents ___ worked in a hospital for ten years.',o:['has','have','are'],a:1,why:['Parents — это они (they), а для they нужен have.','Верно: parents = they → have.','are + worked не бывает. Нужно have + V3.']},
+{t:'choice',q:'Выбери вспомогательный глагол.',p:'John ___ been a teacher since 2015.',o:['have','is','has'],a:2,why:['John = he → has.','«is a teacher since» — та самая ошибка: настоящее время со since. Нужно has been.','Верно: John = he → has been.']},
+{t:'type',q:'Напиши V3 (третью форму) глагола.',p:'live → ?',a:['lived'],ok:'Правильный глагол: live + d = lived.',bad:'live — правильный глагол, V3 = lived.'},
+{t:'type',q:'Напиши V3 глагола.',p:'be → ?',a:['been'],ok:'be — неправильный: be – was/were – been.',bad:'be — неправильный глагол: be – was/were – <b>been</b>.'},
+{t:'type',q:'Напиши V3 глагола.',p:'have → ?',a:['had'],ok:'have – had – had. Запомни: «have had» — это нормально!',bad:'have – had – <b>had</b>.'},
+{t:'type',q:'Напиши V3 глагола.',p:'know → ?',a:['known'],ok:'know – knew – known.',bad:'know – knew – <b>known</b>.'},
+{t:'type',q:'Напиши V3 глагола.',p:'teach → ?',a:['taught'],ok:'teach – taught – taught.',bad:'teach — неправильный: teach – taught – <b>taught</b>. «teached» не бывает.'},
+{t:'type',q:'Напиши V3 глагола.',p:'sing → ?',a:['sung'],ok:'sing – sang – sung.',bad:'sing – sang – <b>sung</b>.'},
+{t:'type',q:'Напиши V3 глагола.',p:'eat → ?',a:['eaten'],ok:'eat – ate – eaten.',bad:'eat – ate – <b>eaten</b>.'},
+{t:'order',q:'Собери предложение из слов (нажимай по порядку).',tiles:['She','has','lived','here','since','2020.'],a:['She has lived here since 2020.'],ok:'Подлежащее → has → V3 → остальное.',bad:'Порядок: She + has + lived + here + since 2020.'},
+{t:'choice',q:'Найди ошибку.',p:'I have live here for two years.',o:['have → has','live → lived','for → since','ошибки нет'],a:1,why:['I → have, тут всё правильно.','Верно: после have нужна V3 — lived.','«two years» — это длина отрезка, значит for. Тут правильно.','Ошибка есть: после have стоит live, а нужна V3.']},
+{t:'choice',q:'В каком предложении Present Perfect?',o:['He lived there in 2019.','He lives there.','He has lived there since 2019.','He is living there.'],a:2,why:['Это Past Simple — отрезок закончился.','Это Present Simple — нет связи с прошлым.','Верно: has + lived — обе части на месте.','Это Present Continuous (be + -ing).']}
+]},
+
+{id:'m2',title:'for и since: длина или точка',theory:`
+<h3>Две разные вещи на линии времени</h3>
+<p>Обе части — for и since — описывают <b>один и тот же отрезок</b> «из прошлого до сейчас», но с разных сторон.</p>
+${timeline('2015','отрезок длится до сейчас','since')}
+<p><b>since</b> показывает <b>точку начала</b> — момент, с которого всё началось. Вопрос-проверка: <b>«С какого момента?»</b></p>
+${S('since 2015 · since Monday · since my birthday · since we were eleven')}
+${timeline('ten years','','for')}
+<p><b>for</b> показывает <b>длину отрезка</b> — сколько времени. Вопрос-проверка: <b>«Сколько?»</b></p>
+${S('for ten years · for two weeks · for a long time · for ages')}
+<div class="key"><b>Три ловушки</b> (они были в тестах группы):<br>
+1) <i>since <s>in</s> 2015</i> — since уже значит «с», in лишнее. → <b>since 2015</b><br>
+2) <i>since <s>when</s> we were eleven</i> — when не нужно. → <b>since we were eleven</b><br>
+3) <i>for a long time <s>ago</s></i> — <b>ago</b> превращает отрезок в точку в прошлом («давно, тогда-то») и требует Past Simple. С Present Perfect ago не бывает. → <b>for a long time</b></div>
+<table class="t"><tr><th>Past Simple — точка в прошлом</th><th>Present Perfect — отрезок до сейчас</th></tr>
+<tr><td>I bought it <b>two years ago</b>.</td><td>I've had it <b>for two years</b>.</td></tr>
+<tr><td>He became a teacher <b>in 2015</b>.</td><td>He's been a teacher <b>since 2015</b>.</td></tr></table>`,
+items:[
+{t:'choice',q:'for или since?',p:'I have known Tim ___ 2020.',o:['for','since'],a:1,why:['2020 — это не длина, а точка начала («с какого момента?»).','Верно: 2020 — точка начала.']},
+{t:'choice',q:'for или since?',p:'We have been friends ___ three years.',o:['for','since'],a:0,why:['Верно: three years — длина («сколько?»).','three years — длина отрезка, а не момент начала.']},
+{t:'choice',q:'for или since?',p:"She hasn't eaten meat ___ yesterday.",o:['for','since'],a:1,why:['yesterday — момент, а не длина.','Верно: yesterday — точка начала.']},
+{t:'choice',q:'for или since?',p:"I haven't seen him ___ the last two weeks.",o:['for','since'],a:0,why:['Верно: the last two weeks — это отрезок длиной две недели.','Осторожно: «the last two weeks» — это длина (две недели), а не точка. Нужен for.']},
+{t:'choice',q:'for или since?',p:'We have been at this school ___ we were eleven.',o:['for','since'],a:1,why:['«we were eleven» — момент в прошлом, это точка начала.','Верно: since + момент (и без when!).']},
+{t:'choice',q:'for или since?',p:'He has played the guitar ___ ages.',o:['for','since'],a:0,why:['Верно: ages = «целую вечность», это длина.','ages — это длина («очень долго»), значит for.']},
+{t:'choice',q:'for или since?',p:'My dad has worked here ___ last summer.',o:['for','since'],a:1,why:['last summer — конкретный момент, точка.','Верно: last summer — точка начала.']},
+{t:'choice',q:'for или since?',p:"I've waited ___ half an hour!",o:['for','since'],a:0,why:['Верно: half an hour — длина.','half an hour — сколько времени, значит for.']},
+{t:'type',q:'Исправь ошибку и напиши предложение целиком.',p:"I've had it for a long time ago.",a:["I've had it for a long time.","I have had it for a long time."],ok:'Убрали ago — оно принадлежит Past Simple.',bad:'Лишнее слово — ago. С Present Perfect оно не используется.'},
+{t:'type',q:'Исправь ошибку и напиши предложение целиком.',p:"He has been a teacher since in 2015.",a:["He has been a teacher since 2015.","He's been a teacher since 2015."],ok:'since уже значит «с», in не нужен.',bad:'Лишнее слово — in: since 2015.'},
+{t:'choice',q:'Как правильно?',o:['I bought this bike for two years.','I bought this bike two years ago.','I have bought this bike two years ago.'],a:1,why:['bought — разовое событие, его нельзя «длить» for. Либо ago, либо have had … for.','Верно: точка в прошлом + ago → Past Simple.','ago и Present Perfect не сочетаются: ago требует Past Simple.']}
+]},
+
+{id:'m3',title:'Ловушка «have = иметь»',theory:`
+<h3>Почему получается «have had»</h3>
+<p>У глагола <b>have</b> («иметь») есть две разные работы:</p>
+<ul><li><b>вспомогательная</b> — строить Present Perfect (have + V3);</li>
+<li><b>смысловая</b> — «иметь, владеть»: <i>I have a dog</i>.</li></ul>
+<p>Когда нужно сказать «у меня есть … <u>с какого-то времени</u>», работают <b>обе</b>: первый have — вспомогательный, второй — смысловой в форме V3 (= <b>had</b>).</p>
+<div class="formula"><span class="p p1">I have</span> + <span class="p p2">had</span> + <span class="p p3">my phone</span> + <span class="p p4">since my birthday</span></div>
+${S("I've had my phone since my birthday.",'У меня этот телефон с дня рождения.')}
+${S('How long have you had your dog?','Как давно у тебя собака?')}
+<div class="key"><b>Самая частая ошибка группы:</b> <i>I have my phone since my birthday</i>. Тут один have, и это просто настоящее время «у меня есть». Со since/for так нельзя — нужен мост из прошлого: <b>have had</b>.</div>
+<h3>А как же «have got»?</h3>
+<p><b>have got</b> = «у меня есть» <b>только в настоящем</b>, без отрезка: <i>I've got a new phone</i> ✓. Как только появляется since/for, have got не подходит: <i><s>I have got my pen since last summer</s></i> → <b>I've had my pen since last summer</b>.</p>
+<h3>То же самое с know</h3>
+<p>«Я знаю Платона давно» → это тоже отрезок до сейчас: <b>I've known Platon for a long time.</b></p>
+${S("I've known Platon for a long time.",'Я давно знаю Платона.')}`,
+items:[
+{t:'choice',p:'I ___ this phone since my birthday.',q:'Выбери форму.',o:['have','have had','have got'],a:1,why:['Один have = настоящее время. Со since нужен мост из прошлого.','Верно: have (вспомогательный) + had (иметь в V3).','have got работает только в настоящем, без since/for.']},
+{t:'choice',p:'How long ___ your dog?',q:'Выбери форму.',o:['do you have','have you had','have you got'],a:1,why:['Present Simple не подходит для «сколько времени до сейчас».','Верно: How long + have + you + had?','have got не работает с длительностью (How long).']},
+{t:'choice',p:'She ___ her cat for six years.',q:'Выбери форму.',o:['has had','has','had got'],a:0,why:['Верно: she → has + had.','Один has = «у неё есть» сейчас. С for нужен has had.','had got — это не Present Perfect.']},
+{t:'choice',q:'Верно или есть ошибка?',p:'I have had a dog since 2021.',o:['Верно','Есть ошибка'],a:0,why:['Верно! Два have подряд — это норма: вспомогательный + смысловой.','Ошибки нет: have had — так и должно быть.']},
+{t:'choice',q:'Верно или есть ошибка?',p:"We've got a new teacher.",o:['Верно','Есть ошибка'],a:0,why:['Верно: тут нет since/for, просто «у нас есть» сейчас. have got подходит.','Ошибки нет: без since/for have got — нормально.']},
+{t:'type',q:'Исправь и напиши целиком.',p:'I have my bag since 2019.',a:["I have had my bag since 2019.","I've had my bag since 2019."],ok:'Мост из прошлого: have had.',bad:'Нужен второй have в форме V3: have <b>had</b>.'},
+{t:'type',q:'Исправь и напиши целиком.',p:'I have got my bike for two years.',a:["I have had my bike for two years.","I've had my bike for two years."],ok:'have got не работает с for — меняем на have had.',bad:'have got → have had: у тебя велосипед уже два года (отрезок).'},
+{t:'type',q:'Исправь и напиши целиком.',p:'I know Platon for a long time.',a:["I have known Platon for a long time.","I've known Platon for a long time."],ok:'know → have known.',bad:'Отрезок до сейчас → have + known.'},
+{t:'type',q:'Исправь и напиши целиком.',p:'My friend has his phone since last year.',a:["My friend has had his phone since last year."],ok:'has + had.',bad:'has (вспомогательный) + <b>had</b> (иметь).'},
+{t:'order',q:'Собери вопрос.',tiles:['How long','have','you','had','this phone?'],a:['How long have you had this phone?'],ok:'How long + have + you + had.',bad:'How long + have + you + had + this phone?'}
+]},
+
+{id:'m4',title:'Событие или состояние',theory:`
+<h3>Что может длиться, а что нет</h3>
+<p>for и since измеряют, <b>как долго что-то длится</b>. Значит, глагол должен обозначать то, что может длиться, — <b>состояние</b>.</p>
+<p>Но многие глаголы — это <b>мгновенные события</b>, щелчок: <i>get married</i> (свадьба — один день), <i>become</i> (стать), <i>buy</i> (купить), <i>move</i> (переехать), <i>start</i> (начать), <i>meet</i> (познакомиться).</p>
+<div class="key"><b>Проверка по-русски:</b> «Они поженились с весны»? «Он стал учителем с 2015»? — звучит абсурдно и по-русски. Событие нельзя «длить».</div>
+<p>Решение: берём <b>состояние</b>, которое началось после события.</p>
+<table class="t"><tr><th>Событие (Past Simple, точка)</th><th>Состояние после него (Present Perfect + for/since)</th></tr>
+<tr><td>They <b>got married</b> in spring.</td><td>They <b>have been married</b> since spring.</td></tr>
+<tr><td>He <b>became</b> a teacher in 2015.</td><td>He <b>has been</b> a teacher since 2015.</td></tr>
+<tr><td>I <b>bought</b> it two years ago.</td><td>I <b>have had</b> it for two years.</td></tr>
+<tr><td>He <b>moved</b> there last year.</td><td>He <b>has lived</b> there for a year.</td></tr>
+<tr><td>We <b>started</b> this school at eleven.</td><td>We <b>have been at</b> this school since we were eleven.</td></tr>
+<tr><td>I <b>met</b> Tim in 2022.</td><td>I <b>have known</b> Tim since 2022.</td></tr></table>
+${S('They have been married since spring.','Они женаты с весны.')}
+${S('He has been a teacher since 2015.','Он учитель с 2015 года.')}
+<div class="key"><b>Ошибки из тестов:</b> <i>They <s>have married</s> since spring</i>, <i>He <s>has started teaching</s> since 2015</i>, <i>He <s>became</s> a teacher since 2015</i> — во всех случаях с since стоит событие. Нужно состояние: <b>been married, been a teacher</b>.</div>`,
+items:[
+{t:'choice',p:'My parents ___ for fifteen years.',q:'Выбери.',o:['have married','have been married','got married'],a:1,why:['married как событие нельзя длить пятнадцать лет.','Верно: be married — состояние, его можно длить.','got married — событие (Past Simple), с for не сочетается.']},
+{t:'choice',p:'She ___ a doctor since 2018.',q:'Выбери.',o:['has become','became','has been'],a:2,why:['become — момент «стать», его нельзя длить.','became — точка в прошлом, со since не сочетается.','Верно: быть врачом — состояние.']},
+{t:'type',q:'Перепиши с Present Perfect и since/for (как в тесте, упр. 5).',p:'They got married in 2018. → They …',a:['They have been married since 2018.',"They've been married since 2018."],ok:'Событие got married → состояние have been married.',bad:'Событие → состояние: have <b>been married</b> since 2018.'},
+{t:'type',q:'Перепиши с Present Perfect и for.',p:'She became a teacher three years ago. → She …',a:['She has been a teacher for three years.',"She's been a teacher for three years."],ok:'became → has been; ago → for.',bad:'became → has <b>been</b>, three years ago → <b>for</b> three years.'},
+{t:'type',q:'Перепиши с Present Perfect и since.',p:'I bought this laptop last year. → I …',a:['I have had this laptop since last year.',"I've had this laptop since last year."],ok:'bought → have had.',bad:'Купить — событие; «иметь» — состояние: have <b>had</b>.'},
+{t:'type',q:'Перепиши с Present Perfect и since.',p:'We moved to Moscow in 2020. → We …',a:['We have lived in Moscow since 2020.',"We've lived in Moscow since 2020."],ok:'moved → have lived.',bad:'Переехать — событие; жить — состояние: have <b>lived</b> in Moscow since 2020.'},
+{t:'type',q:'Перепиши с Present Perfect и for.',p:'I met Tim two years ago. → I …',a:['I have known Tim for two years.',"I've known Tim for two years."],ok:'met → have known.',bad:'Познакомиться — событие; знать — состояние: have <b>known</b> Tim for two years.'},
+{t:'type',q:'Перепиши с Present Perfect и since.',p:'He started at this school in September. → He …',a:['He has been at this school since September.',"He's been at this school since September."],ok:'started → has been at.',bad:'started — событие; «быть/учиться в школе» — состояние: has <b>been at</b> this school.'},
+{t:'choice',q:'Какое предложение правильное?',o:['He has started teaching since 2015.','He has been a teacher since 2015.','He is a teacher since 2015.'],a:1,why:['started — событие, со since не длится.','Верно: состояние + since + Present Perfect.','Present Simple со since — та самая ошибка.']},
+{t:'choice',q:'Как правильно сказать «Я в этой школе с 11 лет»?',o:["I've been to this school since I was eleven.","I've been at this school since I was eleven.","I'm at this school since I was eleven."],a:1,why:['been to = «побывать, съездить». Ты не съездил в школу — ты в ней учишься.','Верно: been at = находиться.','Present Simple со since не работает.']}
+]},
+
+{id:'m5',title:'Вопрос How long',theory:`
+<h3>Главный принцип английского вопроса</h3>
+<p>По-русски вопрос — это интонация. Порядок слов тот же: «Джон живёт в Манчестере?» В английском так нельзя: <b>вспомогательный глагол прыгает ПЕРЕД подлежащим</b>. Именно эта перестановка и делает предложение вопросом.</p>
+<h3>Собираем за три шага</h3>
+<p><b>Шаг 1.</b> Утверждение в Present Perfect:</p>
+${S('John has lived in Manchester for ten years.')}
+<p><b>Шаг 2.</b> Ставим has перед подлежащим:</p>
+${S('Has John lived in Manchester?')}
+<p><b>Шаг 3.</b> Добавляем How long в начало:</p>
+${S('How long has John lived in Manchester?','Как долго Джон живёт в Манчестере?')}
+<div class="formula"><span class="p p4">How long</span> + <span class="p p1">have / has</span> + <span class="p p3">подлежащее</span> + <span class="p p2">V3</span> … ?</div>
+<h3>Проверь себя по трём пунктам</h3>
+<table class="t"><tr><th>Ошибка из тестов</th><th>Чего не хватает</th></tr>
+<tr><td class="no">How long John lives in Manchester?</td><td>Нет have/has и нет V3 — это вообще не Present Perfect.</td></tr>
+<tr><td class="no">How long has John live in Manchester?</td><td>has есть, но после подлежащего нет V3 → <b>lived</b>.</td></tr>
+<tr><td class="no">How long John has lived in Manchester?</td><td>Форма верная, но has не переставлен → <b>has John</b>.</td></tr>
+<tr><td class="yes">How long has John lived in Manchester?</td><td>✓ have/has · ✓ перед подлежащим · ✓ V3</td></tr></table>
+<h3>Как отвечать</h3>
+<p>Короткий ответ — через for или since:</p>
+${S('How long have you had this phone? — Since my birthday.')}
+${S('How long has she been a teacher? — For ten years.')}
+<div class="key"><b>Внимание:</b> «<i>Two years ago</i>» — не ответ на How long. Это ответ на <b>When…?</b> (When did you buy it?).</div>`,
+items:[
+{t:'order',q:'Собери вопрос.',tiles:['How long','has','John','lived','in Manchester?'],a:['How long has John lived in Manchester?'],ok:'How long + has + John + lived.',bad:'How long + <b>has + John</b> + lived + in Manchester?'},
+{t:'order',q:'Собери вопрос.',tiles:['How long','have','your parents','worked','in a hospital?'],a:['How long have your parents worked in a hospital?'],ok:'parents = they → have.',bad:'How long + have + your parents + worked …?'},
+{t:'order',q:'Собери вопрос.',tiles:['How long','has','your sister','known','Tim?'],a:['How long has your sister known Tim?'],ok:'know → known.',bad:'How long + has + your sister + known + Tim?'},
+{t:'choice',q:'Какой вопрос правильный?',o:['How long John has lived here?','How long has John live here?','How long has John lived here?','How long John lives here?'],a:2,why:['Нет перестановки: has должен стоять перед John.','После подлежащего нужна V3: lived.','Верно: все три пункта на месте.','Это Present Simple без вспомогательного — вообще не тот вопрос.']},
+{t:'choice',q:'Найди ошибку.',p:'How long has Jeff teaches Maths?',o:['has → have','teaches → taught','нужно Jeff has','ошибки нет'],a:1,why:['Jeff = he → has, тут правильно.','Верно: после has нужна V3 — taught.','Наоборот: в вопросе has стоит перед Jeff — тут правильно.','Ошибка есть: после has стоит teaches, а нужна V3.']},
+{t:'choice',q:'Найди ошибку.',p:'How long you have been in the band?',o:['нет перестановки: have you','been → be','in → at','ошибки нет'],a:0,why:['Верно: в вопросе have прыгает перед you.','been — правильная V3.','in the band — правильно.','Ошибка есть: have должен стоять перед you.']},
+{t:'type',q:'Задай вопрос How long к утверждению.',p:'Jeff has taught Maths for years.',a:['How long has Jeff taught Maths?','How long has Jeff taught maths?'],ok:'has переехал перед Jeff, taught остался.',bad:'How long + <b>has Jeff</b> + taught Maths?'},
+{t:'type',q:'Задай вопрос How long.',p:'You have had a dog for three years.',a:['How long have you had a dog?'],ok:'have + you + had.',bad:'How long + <b>have you</b> + had a dog?'},
+{t:'type',q:'Задай вопрос How long.',p:'She has been a teacher since 2015.',a:['How long has she been a teacher?'],ok:'has + she + been.',bad:'How long + <b>has she</b> + been a teacher?'},
+{t:'type',q:'Задай вопрос How long.',p:'You have sung in a rock band for a year.',a:['How long have you sung in a rock band?'],ok:'sing – sang – sung.',bad:'How long + have you + <b>sung</b> in a rock band?'},
+{t:'type',q:'Переведи на английский.',p:'Как давно у тебя этот телефон?',a:['How long have you had this phone?'],ok:'Ловушка «иметь» + вопрос — всё правильно!',bad:'«у тебя есть» → have, в PP → have had. Вопрос: How long have you <b>had</b> this phone?'},
+{t:'choice',q:'Выбери подходящий ответ.',p:'How long have you had this phone?',o:['Since my birthday.','Two years ago.','Yesterday.'],a:0,why:['Верно: since + точка начала.','ago отвечает на When did you buy it?, а не на How long.','Yesterday отвечает на When…?']}
+]},
+
+{id:'m6',title:'Present Perfect для результата',theory:`
+<h3>Вторая работа Present Perfect</h3>
+<p>Кроме «длится до сейчас», Present Perfect нужен, когда что-то <b>уже случилось и важно сейчас</b>, а <b>когда именно — не сказано</b>. Мост тот же: прошлое действие → результат на руках сейчас.</p>
+${S("I've lost my key.",'Я потерял ключ (и сейчас его нет).')}
+${S("We've done an ICT course this term.",'Мы прошли курс по информатике в этом семестре.')}
+${S("Have you tried the drama class?",'Ты уже пробовал театральный кружок?')}
+${S("I haven't been there yet.",'Я там ещё не был.')}
+<h3>Как выбрать между Present Perfect и Past Simple</h3>
+<table class="t"><tr><th>Past Simple — время названо, оно в прошлом</th><th>Present Perfect — время не названо или не закончилось</th></tr>
+<tr><td>yesterday, last week, in 2019, two years ago, when I was ten</td><td>already, yet, just, ever, never, so far, this week, this term, today</td></tr>
+<tr><td>They <b>started</b> drama classes <b>last week</b>.</td><td>They <b>have</b> just <b>started</b> drama classes.</td></tr></table>
+<div class="key"><b>Подсказка-вопрос:</b> «Можно ли поставить на линии времени точку с датой?» Да (yesterday, in 2019) → Past Simple. Нет, важен результат сейчас → Present Perfect.</div>
+<p>Отрицание: <b>haven't / hasn't + V3</b> (а не <i>don't</i>): <i><s>I don't been</s></i> → <b>I haven't been</b>.<br>Вопрос: <b>Have you + V3?</b> (а не <i>Do you…</i>): <i><s>Do you try</s></i> → <b>Have you tried</b>?</p>`,
+items:[
+{t:'choice',p:'We ___ an ICT course this term.',q:'Выбери.',o:['did','have done','are doing'],a:1,why:['this term — семестр ещё идёт, время не закончилось.','Верно: результат сейчас, период не закончен.','Continuous — «прямо сейчас делаем», а речь о результате.']},
+{t:'choice',p:'They ___ drama classes last week.',q:'Выбери.',o:['have started','started'],a:1,why:['last week — время названо и закончилось → Past Simple.','Верно: last week → Past Simple.']},
+{t:'choice',p:'___ you ever ___ sushi?',q:'Выбери.',o:['Did … try','Have … tried','Do … try'],a:1,why:['ever (когда-нибудь в жизни) — сигнал Present Perfect.','Верно: ever → Have you tried?','Do you try — это «пробуешь ли ты обычно».']},
+{t:'choice',p:'I ___ to the new café yet.',q:'Выбери.',o:["don't go","haven't been","didn't go"],a:1,why:['yet («ещё не») — сигнал Present Perfect.','Верно: yet → haven\'t + V3.','yet не сочетается с Past Simple в британском английском.']},
+{t:'choice',p:'I ___ my homework yesterday.',q:'Выбери.',o:['did','have done'],a:0,why:['Верно: yesterday — время названо → Past Simple.','yesterday — точка в прошлом, Present Perfect с ней нельзя.']},
+{t:'type',q:'Поставь глагол в правильную форму.',p:'Look! I ___ (break) my phone.',a:['have broken',"'ve broken",'I have broken my phone.',"I've broken my phone."],ok:'Результат сейчас: телефон разбит.',bad:'Результат виден сейчас → <b>have broken</b> (break – broke – broken).'},
+{t:'type',q:'Поставь глагол в правильную форму.',p:'She ___ just ___ (finish) the test. (напиши две части через пробел, например: has done)',a:['has finished','She has just finished the test.',"She's just finished the test."],ok:'just — сигнал Present Perfect.',bad:'just → has + V3: <b>has finished</b>.'},
+{t:'type',q:'Исправь и напиши целиком.',p:"I don't been to the drama class yet.",a:["I haven't been to the drama class yet.","I have not been to the drama class yet."],ok:'Отрицание в PP — haven\'t.',bad:'В Present Perfect отрицание через <b>haven\'t</b> + been.'},
+{t:'type',q:'Исправь и напиши целиком.',p:'Do you try the drama class?',a:['Have you tried the drama class?'],ok:'Have + you + V3.',bad:'Вопрос в PP: <b>Have you tried</b> the drama class?'}
+]},
+
+{id:'m7',title:'Итоговая проверка',final:true,theory:`
+<h3>Перед стартом — короткая памятка</h3>
+<div class="formula"><span class="p p1">have / has</span> + <span class="p p2">V3</span></div>
+<ul>
+<li>Отрезок <b>из прошлого до сейчас</b> → Present Perfect, а не Present Simple.</li>
+<li><b>since</b> + точка начала · <b>for</b> + длина · никаких <i>ago</i> и <i>since in</i>.</li>
+<li>«У меня есть … с …» → <b>have had</b>. «Знаю … давно» → <b>have known</b>.</li>
+<li>Событие не длится: got married → <b>been married</b>, became → <b>been</b>.</li>
+<li>Вопрос: <b>How long + have/has + кто + V3?</b></li>
+<li>Время названо (yesterday, last week, ago) → Past Simple.</li>
+</ul>
+<p>12 заданий вперемешку. В конце — результат.</p>`,
+items:[
+{t:'choice',p:'He ___ there since last year.',q:'Выбери.',o:['lives','lived','has lived'],a:2,why:['Present Simple со since — ошибка.','Past Simple со since — ошибка.','Верно.']},
+{t:'choice',p:'I have known her ___ ten years.',q:'Выбери.',o:['for','since'],a:0,why:['Верно: длина.','ten years — длина, а не точка.']},
+{t:'type',q:'Исправь и напиши целиком.',p:'I have my armchair since my birthday.',a:["I have had my armchair since my birthday.","I've had my armchair since my birthday."],ok:'have had ✓',bad:'Нужно <b>have had</b>.'},
+{t:'type',q:'Задай вопрос How long.',p:'Your cousin has lived in Kazan for a year.',a:['How long has your cousin lived in Kazan?'],ok:'Перестановка + V3 ✓',bad:'How long + <b>has your cousin</b> + lived in Kazan?'},
+{t:'choice',q:'Как правильно?',o:['They have married since spring.','They have been married since spring.','They got married since spring.'],a:1,why:['married как событие не длится.','Верно: состояние.','Past Simple со since — ошибка.']},
+{t:'type',q:'Перепиши с Present Perfect и for.',p:'I bought it a long time ago. → I …',a:['I have had it for a long time.',"I've had it for a long time."],ok:'bought → have had; ago → for.',bad:'I have <b>had</b> it <b>for</b> a long time.'},
+{t:'choice',q:'Найди ошибку.',p:'How long have we sing in a rock band?',o:['sing → sung','have → has','нет ошибки'],a:0,why:['Верно: после have нужна V3 sung. (И спросить логичнее «you»: How long have you sung…?)','we → have, тут правильно.','Ошибка есть: sing не V3.']},
+{t:'choice',p:'___ you ___ the new teacher yet?',q:'Выбери.',o:['Did … meet','Have … met','Do … meet'],a:1,why:['yet → Present Perfect.','Верно.','yet → Present Perfect.']},
+{t:'type',q:'Переведи.',p:'Я знаю Тима с 2022 года.',a:['I have known Tim since 2022.',"I've known Tim since 2022."],ok:'have known + since ✓',bad:'I have <b>known</b> Tim <b>since</b> 2022.'},
+{t:'choice',p:'She ___ a teacher for five years.',q:'Выбери.',o:['is','has been','became'],a:1,why:['Present Simple с for (до сейчас) — ошибка.','Верно.','became — событие, не длится.']},
+{t:'order',q:'Собери вопрос.',tiles:['How long','has','Jeff','taught','Maths?'],a:['How long has Jeff taught Maths?'],ok:'✓',bad:'How long has Jeff taught Maths?'},
+{t:'type',q:'Переведи.',p:'Как давно ты учишь английский?',a:['How long have you learnt English?','How long have you learned English?','How long have you been learning English?','How long have you studied English?'],ok:'Отлично!',bad:'How long <b>have you learnt</b> English?'}
+]}
+];
+
+/* ---------- состояние ---------- */
+const KEY='pp_trainer_think2_u2_v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+let cur=0;
+
+/* ---------- проверка текста ---------- */
+function norm(s){s=(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g,' ').trim().replace(/[.?!]+$/,'').trim();
+ s=s.replace(/\b(have|has|do|does|did|is|are|was|were)nt\b/g,"$1n't").replace(/\b(i|you|we|they)ve\b/g,"$1've").replace(/\bcan't\b/g,'can not').replace(/n't\b/g,' not').replace(/'ve\b/g,' have').replace(/\b(he|she|it|who|john|jeff|tim)'s\b/g,'$1 has').replace(/'m\b/g,' am').replace(/'re\b/g,' are');
+ return s.replace(/\s+/g,' ').trim();}
+function okText(v,arr){const n=norm(v);return arr.some(a=>norm(a)===n);}
+
+/* ---------- отрисовка ---------- */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function modStats(i){const m=MODS[i];let done=0,ok=0;m.items.forEach((_,j)=>{const r=st[m.id+'_'+j];if(r){done++;if(r.first)ok++;}});return{done,ok,n:m.items.length};}
+function renderNav(){const nav=document.getElementById('nav');nav.innerHTML=MODS.map((m,i)=>{const s=modStats(i);
+ return `<button class="mod ${i===cur?'on':''}" data-i="${i}"><span class="num">${i+1}</span><span>${m.title}</span><span class="pr ${s.done===s.n?'done':''}">${s.done===s.n?'✓ '+s.ok+'/'+s.n:s.done+'/'+s.n}</span></button>`}).join('');
+ nav.querySelectorAll('.mod').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render();window.scrollTo(0,0)});
+ let N=0,D=0;MODS.forEach((m,i)=>{const s=modStats(i);N+=s.n;D+=s.done});
+ document.getElementById('totTxt').textContent=D+' / '+N;document.getElementById('totBar').style.width=(100*D/N)+'%';}
+function render(){const m=MODS[cur];const main=document.getElementById('main');
+ main.innerHTML=`<div class="kicker">Блок ${cur+1} из ${MODS.length}</div><h2 class="title">${m.title}</h2>
+ <section class="theory">${m.theory}</section>
+ <div class="tasks-h"><h3>${m.final?'Итоговая проверка':'Потренируйся'}</h3><span id="ms"></span></div>
+ <div id="items"></div>
+ <div class="final" id="final"></div>
+ <div class="nextmod">${cur>0?`<button class="btn ghost" id="prev">← ${MODS[cur-1].title}</button>`:'<span></span>'}${cur<MODS.length-1?`<button class="btn" id="next">${MODS[cur+1].title} →</button>`:''}</div>`;
+ const box=document.getElementById('items');
+ m.items.forEach((it,j)=>box.appendChild(renderItem(m,it,j)));
+ main.querySelectorAll('.say').forEach(b=>b.onclick=()=>say(b.dataset.say));
+ const p=document.getElementById('prev'),n=document.getElementById('next');if(p)p.onclick=()=>{cur--;render();scrollTo(0,0)};if(n)n.onclick=()=>{cur++;render();scrollTo(0,0)};
+ updMS();renderNav();}
+function updMS(){const s=modStats(cur);document.getElementById('ms').textContent=`выполнено ${s.done} из ${s.n} · с первой попытки ${s.ok}`;
+ const f=document.getElementById('final');if(s.done===s.n){const p=Math.round(100*s.ok/s.n);
+ f.style.display='block';f.innerHTML=`<big>${s.ok} / ${s.n}</big>${p>=80?'Отлично! Блок пройден уверенно.':p>=60?'Неплохо. Перечитай объяснение и повтори задания с ошибками.':'Вернись к объяснению выше и пройди блок ещё раз — кнопка «Начать заново» внизу меню сбрасывает всё.'}`;}else f.style.display='none';}
+function record(m,j,correct){const k=m.id+'_'+j;if(!st[k])st[k]={first:correct,done:correct};else if(correct)st[k].done=true;save();updMS();renderNav();}
+function fbShow(el,ok,msg,ans){el.className='fb '+(ok?'ok':'bad');el.innerHTML=(ok?'✅ ':'❌ ')+msg+(ans?`<span class="ans">Правильно: ${ans} <button class="say" data-say="${esc(ans).replace(/"/g,'&quot;')}">🔊</button></span>`:'');
+ el.querySelectorAll('.say').forEach(b=>b.onclick=()=>say(b.dataset.say));}
+function renderItem(m,it,j){const d=document.createElement('div');d.className='item';const k=m.id+'_'+j;
+ d.innerHTML=`<div class="q"><span class="n">${j+1}.</span>${it.q||''}${it.p?`<span class="prompt">${esc(it.p)}</span>`:''}</div><div class="body"></div><div class="fb"></div>`;
+ const body=d.querySelector('.body'),fb=d.querySelector('.fb');const prev=st[k];
+ if(it.t==='choice'){body.innerHTML=`<div class="opts">${it.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
+  body.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,c=i===it.a;
+   body.querySelectorAll('.opt').forEach(x=>x.classList.remove('wrong'));b.classList.add(c?'right':'wrong');
+   if(c)body.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+   d.className='item '+(c?'ok':'bad');fbShow(fb,c,it.why[i]);record(m,j,c);
+   if(c){const o=it.o[i];if(it.p&&(it.p.match(/___/g)||[]).length===1&&!/…/.test(o))say(it.p.replace('___',o));else if(!it.p&&o.split(' ').length>3)say(o);}});
+  if(prev&&prev.done){const b=body.querySelector(`[data-i="${it.a}"]`);b.classList.add('right');body.querySelectorAll('.opt').forEach(x=>x.disabled=true);d.className='item ok';}}
+ else if(it.t==='type'){body.innerHTML=`<div class="row"><input class="inp" placeholder="Напиши ответ…" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn">Проверить</button><button class="btn ghost show" style="display:none">Показать ответ</button></div>`;
+  const inp=body.querySelector('input'),btn=body.querySelector('.btn:not(.show)'),sh=body.querySelector('.show');let tries=0;
+  const chk=()=>{if(!inp.value.trim())return;const c=okText(inp.value,it.a);tries++;d.className='item '+(c?'ok':'bad');
+   fbShow(fb,c,c?it.ok:it.bad,null);record(m,j,c);if(c){inp.disabled=true;btn.disabled=true;sh.style.display='none';if(it.a[0].split(' ').length>2)say(it.a[0]);}else sh.style.display='inline-block';};
+  btn.onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk()};
+  sh.onclick=()=>{fbShow(fb,false,it.bad,it.a[0]);};
+  if(prev&&prev.done){inp.value=it.a[0];inp.disabled=true;btn.disabled=true;d.className='item ok';}}
+ else if(it.t==='order'){const tiles=it.tiles.map((t,i)=>({t,i}));let pool=shuffle(tiles.slice()),built=[];
+  body.innerHTML=`<div class="built"></div><div class="tiles"></div><div class="row"><button class="btn">Проверить</button><button class="btn ghost clr">Сбросить</button></div>`;
+  const B=body.querySelector('.built'),P=body.querySelector('.tiles');
+  const draw=()=>{B.innerHTML=built.map((x,q)=>`<button class="tile" data-q="${q}">${esc(x.t)}</button>`).join('');P.innerHTML=pool.map((x,q)=>`<button class="tile" data-q="${q}">${esc(x.t)}</button>`).join('');
+   B.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{pool.push(built.splice(+b.dataset.q,1)[0]);draw()});
+   P.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{built.push(pool.splice(+b.dataset.q,1)[0]);draw()});};
+  draw();
+  body.querySelector('.clr').onclick=()=>{pool=pool.concat(built);built=[];draw()};
+  body.querySelector('.btn').onclick=()=>{if(!built.length)return;const s=built.map(x=>x.t).join(' ');const c=okText(s,it.a);d.className='item '+(c?'ok':'bad');
+   fbShow(fb,c,c?it.ok:it.bad,null);record(m,j,c);if(c){say(it.a[0]);body.querySelectorAll('button').forEach(x=>x.disabled=true);}};
+  if(prev&&prev.done){built=it.tiles.map((t,i)=>({t,i}));pool=[];draw();d.className='item ok';body.querySelectorAll('button').forEach(x=>x.disabled=true);}}
+ return d;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ if(a.length>2&&a.every((x,k)=>x.i===k))return shuffle(a);return a;}
+document.getElementById('reset').onclick=()=>{if(window.confirm('Сбросить весь прогресс?')){st={};save();render();}};
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+render();
+</script>
+</body>
+</html>
