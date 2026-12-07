@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B1 · Comparatives, Superlatives, (not) as … as + TO BE</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1f2933;--muted:#6b7280;--acc:#0f8b8d;--acc2:#e6f4f4;--ok:#1a7f37;--okbg:#e8f6ec;--bad:#c62828;--badbg:#fdecec;--be:#d9480f;--bebg:#fff1e6;--line:#e3e6e8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.top{max-width:780px;margin:0 auto;padding:10px 14px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h1{font-size:16px;margin:0;font-weight:700}
+.score{font-weight:700;color:var(--acc);white-space:nowrap}
+nav{max-width:780px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px 14px 10px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:15px;color:var(--ink);cursor:pointer}
+nav button.active{background:var(--acc);border-color:var(--acc);color:#fff}
+nav button.tobe.active{background:var(--be);border-color:var(--be)}
+main{max-width:780px;margin:0 auto;padding:16px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+h2{font-size:20px;margin:0 0 6px}
+h3{font-size:17px;margin:14px 0 6px}
+.lead{color:var(--muted);margin:0 0 6px}
+.prog{font-size:14px;color:var(--muted);margin-bottom:8px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.q{font-size:19px;margin:4px 0 14px}
+.hint{color:var(--muted);font-style:italic}
+.first{background:var(--acc2);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+input.gap{font:inherit;font-size:18px;border:none;border-bottom:2px solid var(--acc);background:#f2fafa;padding:2px 6px;margin:0 4px;width:min(250px,70vw);border-radius:6px 6px 0 0;color:var(--ink)}
+input.gap:focus{outline:2px solid #9fd6d6}
+input.gap.right{border-color:var(--ok);background:var(--okbg)}
+input.gap.wrong{border-color:var(--bad);background:var(--badbg)}
+.btn{font:inherit;font-size:16px;border:none;border-radius:10px;padding:10px 18px;background:var(--acc);color:#fff;cursor:pointer;margin-top:4px}
+.btn.ghost{background:#fff;color:var(--acc);border:1.5px solid var(--acc)}
+.btn.be{background:var(--be)}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:18px;padding:12px 14px;margin:8px 0;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.fb{border-radius:12px;padding:12px 14px;margin-top:14px;font-size:16px}
+.fb.ok{background:var(--okbg);border-left:4px solid var(--ok)}
+.fb.bad{background:var(--badbg);border-left:4px solid var(--bad)}
+.fb.troll{background:var(--bebg);border-left:4px solid var(--be)}
+.full{margin:10px 0 4px;display:flex;align-items:center;gap:8px;font-weight:600}
+.say{border:none;background:#fff;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15);flex:0 0 auto}
+.fb .btn{margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600}
+.ex{color:var(--muted);font-size:15px}
+.warn{background:#fff8e1;border-left:4px solid #f2b705;border-radius:10px;padding:10px 12px;margin-top:10px}
+.letter{background:#fffdf7;border:1px dashed #d6b37a;border-radius:14px;padding:18px}
+.lhead{font-weight:800;letter-spacing:.06em;color:var(--be);margin-bottom:8px}
+.sign{text-align:right;margin-bottom:0}
+.forms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.forms div{background:var(--bebg);border-radius:12px;padding:10px;text-align:center}
+.forms b{font-size:22px;color:var(--be);display:block}
+.forms small{color:var(--muted)}
+.cave{font-size:20px;line-height:2.3;margin:10px 0}
+.w{display:inline}
+.slot{font:inherit;font-size:14px;border:1.5px dashed #c9a27a;background:#fff;color:var(--be);border-radius:8px;width:28px;height:28px;margin:0 3px;cursor:pointer;vertical-align:middle;padding:0}
+.slot:disabled{opacity:.35;cursor:default}
+.slot.hit{opacity:1;background:var(--okbg);border:2px solid var(--ok);color:var(--ok);width:auto;padding:0 8px;font-weight:700}
+.slot.miss{opacity:1;background:var(--badbg);border:2px solid var(--bad);color:var(--bad)}
+.beopts{display:flex;gap:8px;margin-top:6px}
+.beopts .opt{text-align:center;font-weight:700}
+.counter{background:var(--bebg);border-radius:10px;padding:8px 12px;font-size:15px;margin-top:10px}
+.oath{font-size:19px;font-weight:600;line-height:1.6}
+.result{text-align:center}
+.big{font-size:40px;font-weight:800;color:var(--acc);margin:6px 0}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+footer{max-width:780px;margin:0 auto;padding:0 14px 30px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>B1 · Comparatives · as … as</h1><div class="score" id="score">⭐ 0 / 40</div></div>
+  <nav id="nav">
+    <button data-tab="rule" class="active">📘 Правило</button>
+    <button data-tab="form">1 · Форма</button>
+    <button data-tab="choose">2 · Выбор</button>
+    <button data-tab="para">3 · as … as</button>
+    <button data-tab="tobe" class="tobe">😤 TO BE</button>
+  </nav>
+</header>
+
+<main>
+<!-- ===== ПРАВИЛО ===== -->
+<section id="rule" class="active">
+  <div class="card">
+    <h2>Сравнительная степень (comparative)</h2>
+    <p class="lead">Сравниваем <b>два</b> предмета → прилагательное + <b>than</b>.</p>
+    <table>
+      <tr><th>Какое слово</th><th>Что делаем</th><th>Пример</th></tr>
+      <tr><td>Короткое (1 слог)</td><td>+ er</td><td>old → older</td></tr>
+      <tr><td>Кончается на -e</td><td>+ r</td><td>nice → nicer</td></tr>
+      <tr><td>Согласная-гласная-согласная</td><td>удваиваем букву</td><td>big → bigger, hot → hotter</td></tr>
+      <tr><td>Согласная + y</td><td>y → i + er</td><td>easy → easier, funny → funnier</td></tr>
+      <tr><td>Длинное (2–3+ слога)</td><td>more + слово</td><td>interesting → more interesting</td></tr>
+    </table>
+    <p class="ex">Some two-syllable words can do both: quieter / more quiet, cleverer / more clever.</p>
+  </div>
+  <div class="card">
+    <h2>Превосходная степень (superlative)</h2>
+    <p class="lead">Самый из группы (3 и больше) → <b>the</b> + -est / <b>the most</b>.</p>
+    <table>
+      <tr><td>old → the oldest</td><td>big → the biggest</td></tr>
+      <tr><td>easy → the easiest</td><td>interesting → the most interesting</td></tr>
+    </table>
+    <h3>Неправильные — выучить наизусть</h3>
+    <table>
+      <tr><th>слово</th><th>сравнительная</th><th>превосходная</th></tr>
+      <tr><td>good</td><td>better</td><td>the best</td></tr>
+      <tr><td>bad</td><td>worse</td><td>the worst</td></tr>
+      <tr><td>far</td><td>farther / further</td><td>the farthest / the furthest</td></tr>
+    </table>
+    <div class="warn">🚫 <b>more better</b>, <b>the most biggest</b> — так нельзя: <i>-er</i> уже значит «более», <i>-est</i> уже значит «самый».</div>
+  </div>
+  <div class="card">
+    <h2>(not) as … as</h2>
+    <p><b>as + прилагательное + as</b> = такой же …, как<br><span class="ex">Tom is as tall as Sue. — Том такого же роста, как Сью.</span></p>
+    <p><b>not as + прилагательное + as</b> = не такой …, как<br><span class="ex">A bike isn't as fast as a car. — Велосипед не такой быстрый, как машина.</span></p>
+    <div class="warn">⚠️ Внутри — <b>обычная</b> форма: as fast as (не <s>as faster as</s>).<br>⚠️ Это пара: as … <b>as</b> (не <s>as tall than</s>).</div>
+  </div>
+  <div class="card" style="border-color:#f3c9a8">
+    <h2>И главное: не теряй TO BE!</h2>
+    <p>He <b>is</b> taller than me. They <b>are</b> the best. I <b>am</b> not as fast as you.<br>Без am / is / are эти предложения разваливаются. Подробности — во вкладке <b>😤 TO BE</b>.</p>
+    <button class="btn" data-go="form">Начать задание 1 →</button>
+  </div>
+</section>
+
+<section id="form"><div class="card"><h2>Задание 1. Поставь слово в нужную форму</h2><p class="lead">Сравнительная или превосходная? Не забудь <b>the</b>, если «самый».</p></div><div id="ex-form"></div></section>
+<section id="choose"><div class="card"><h2>Задание 2. Выбери правильный вариант</h2><p class="lead">Осторожно: среди вариантов — самые частые ошибки.</p></div><div id="ex-choose"></div></section>
+<section id="para"><div class="card"><h2>Задание 3. Перефразируй с (not) as … as</h2><p class="lead">Второе предложение должно значить то же самое. Используй слово в скобках. В пропуск пиши и <b>am / is / are</b> — TO BE следит за тобой 👀</p></div><div id="ex-para"></div></section>
+
+<!-- ===== TO BE ===== -->
+<section id="tobe">
+  <div class="card letter">
+    <div class="lhead">📜 ОФИЦИАЛЬНАЯ ЖАЛОБА</div>
+    <p><b>От:</b> глагола <b>TO BE</b> (он же am / is / are)<br><b>Кому:</b> группе B1<br><b>Дата:</b> 7 декабря 2026</p>
+    <p>Уважаемая группа B1!</p>
+    <p>Сегодня на уроке меня <b>забыли</b>. Меня! Глагол, который означает <b>«быть, являться»</b>. Я требую уважения, и вот почему:</p>
+    <p><button class="say" data-say="I am older than Shakespeare.">🔊</button> <b>I am older than Shakespeare.</b><br><span class="ex">Я старше Шекспира. (Чистая правда: я жил ещё в древнеанглийском.)</span></p>
+    <p><button class="say" data-say="I am the most important verb in English.">🔊</button> <b>I am the most important verb in English.</b><br><span class="ex">Я самый важный глагол в английском.</span></p>
+    <p><button class="say" data-say="I am one of the shortest verbs, but I am the strongest.">🔊</button> <b>I am one of the shortest verbs, but I am the strongest.</b><br><span class="ex">Я один из самых коротких глаголов, но я самый сильный.</span></p>
+    <p>Заметили? В каждом сравнении сижу <b>я</b>. <i>Taller, the tallest, as tall as</i> — без меня не работают.</p>
+    <p><b>Почему вы меня теряете?</b> В русском я прячусь: «Я — ученик», «Он выше меня». А в английском прятаться не умею: <b>I am</b> a student. He <b>is</b> taller than me.</p>
+    <p>Кто меня забывает, тот говорит как пещерный человек: <i>«Me hungry. Mammoth big.»</i> 🦣</p>
+    <p>Требую: найти меня во всех предложениях ниже и дать клятву.</p>
+    <p class="sign">С глубокой обидой,<br><b>TO BE</b> 😤</p>
+  </div>
+
+  <div class="card">
+    <h2>TO BE = быть, являться</h2>
+    <div class="forms">
+      <div><b>am</b>I<br><small>я есть / являюсь</small><br><button class="say" data-say="I am">🔊</button></div>
+      <div><b>is</b>he / she / it<br><small>он, она, оно есть</small><br><button class="say" data-say="he is, she is, it is">🔊</button></div>
+      <div><b>are</b>we / you / they<br><small>мы, вы, они есть</small><br><button class="say" data-say="we are, you are, they are">🔊</button></div>
+    </div>
+    <p class="ex" style="margin-top:12px">I <b>am</b> a student. — Я (являюсь) ученик.<br>She <b>is</b> taller than me. — Она (есть) выше меня.<br>They <b>are</b> at home. — Они (находятся) дома.</p>
+    <div class="counter" id="lostBe">Счётчик побегов TO BE в этом тренажёре: <b>0</b></div>
+  </div>
+
+  <div class="card"><h2>🧔 Помоги пещерному человеку Уггу</h2><p class="lead">Угг отлично знает comparatives, но забывает TO BE. Прямо как кое-кто 7 декабря 😏<br>Нажми <b>＋</b> там, где спрятался TO BE, а потом выбери am / is / are.</p></div>
+  <div id="ugg"></div>
+  <div id="oath"></div>
+</section>
+</main>
+<footer>Yo Yo English · B1</footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+/* ---------- озвучка ---------- */
+let voices=[];
+function loadV(){try{voices=speechSynthesis.getVoices();}catch(e){}}
+if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV;}
+function speak(t){
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=0.9;
+  const v=voices.find(v=>/en[-_]GB/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
+  if(v)u.voice=v;
+  speechSynthesis.speak(u);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say);});
+
+/* ---------- очки ---------- */
+const MAX=40, SC={form:{},choose:{},para:{},be:{}};
+let lostBe=0;
+function setScore(ex,i,ok){if(!(i in SC[ex]))SC[ex][i]=ok;updateScore();}
+function updateScore(){
+  let t=0;for(const k in SC)for(const i in SC[k])if(SC[k][i])t++;
+  $('#score').textContent='⭐ '+t+' / '+MAX;
+}
+function beEscaped(){lostBe++;$('#lostBe').innerHTML='Счётчик побегов TO BE в этом тренажёре: <b>'+lostBe+'</b>'+(lostBe>=3?' 😤 Он уже собирает чемодан.':'');}
+
+/* ---------- вкладки ---------- */
+function openTab(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  window.scrollTo({top:0});
+}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openTab(b.dataset.go));
+
+/* ---------- нормализация ответа ---------- */
+function norm(s){
+  s=(s||'').toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+/g,' ').trim().replace(/[.!?,;:]+$/,'').trim();
+  s=s.replace(/\bisn'?t\b/g,'is not').replace(/\baren'?t\b/g,'are not').replace(/\bi'm\b/g,'i am').replace(/(^|\s)'m\b/g,'$1am');
+  return s.replace(/\s+/g,' ').trim();
+}
+
+/* ---------- общие детали ---------- */
+function feedback(host,kind,html,sentence,onNext){
+  const d=document.createElement('div');d.className='fb '+kind;
+  d.innerHTML='<div>'+html+'</div>'+(sentence?'<div class="full"><button class="say" aria-label="Прослушать">🔊</button><span>'+esc(sentence)+'</span></div>':'')+'<button class="btn next">Дальше →</button>';
+  host.appendChild(d);
+  if(sentence)d.querySelector('.say').onclick=e=>{e.stopPropagation();speak(sentence);};
+  const nb=d.querySelector('.next');nb.onclick=onNext;
+  d.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function header(title,i,n){return '<div class="prog">'+title+' · '+(i+1)+' / '+n+'</div><div class="bar"><i style="width:'+Math.round(i/n*100)+'%"></i></div>';}
+function runner(ex,items,host,render,nextTab,nextLabel){
+  let i=0;
+  function show(){
+    if(i>=items.length){finish();return;}
+    host.innerHTML='';
+    render(items[i],i,items.length,()=>{i++;show();host.scrollIntoView({behavior:'smooth',block:'start'});});
+  }
+  function finish(){
+    const got=Object.values(SC[ex]).filter(Boolean).length, n=items.length, p=got/n;
+    const msg=p>=.9?'Отлично! Так держать 💪':p>=.7?'Хорошо! Посмотри, где ошибся(лась), и пройди ещё раз.':'Загляни во вкладку «Правило» и пройди задание ещё раз — получится лучше.';
+    host.innerHTML='<div class="card result"><div>Результат</div><div class="big">'+got+' / '+n+'</div><p>'+msg+'</p><div class="row"><button class="btn ghost" data-again>↻ Ещё раз</button>'+(nextTab?'<button class="btn'+(nextTab==='tobe'?' be':'')+'" data-next>'+nextLabel+'</button>':'')+'</div></div>';
+    host.querySelector('[data-again]').onclick=()=>{SC[ex]={};updateScore();i=0;show();};
+    if(nextTab)host.querySelector('[data-next]').onclick=()=>openTab(nextTab);
+    if(ex==='be')showOath();
+  }
+  show();
+}
+
+/* ========== ЗАДАНИЕ 1: ФОРМА ========== */
+const FORM=[
+ {s:"My brother is two years ___ than me.",adj:"old",ok:["older"],why:"Сравниваем двух людей (есть than) → сравнительная степень. old — короткое слово: + er.",errs:{"elder":"elder говорят только про членов семьи, и с than его не используют. Здесь нужно older."}},
+ {s:"Today is ___ day of the year! It's 35°C.",adj:"hot",ok:["the hottest"],sup:true,why:"«Самый жаркий из всех» → the + -est. hot: согласная-гласная-согласная → удваиваем t: hottest.",errs:{"the hotest":"Буква потерялась! hot → hoTTest: последнюю согласную удваиваем.","hotest":"Две ошибки: нет the и не удвоена t.","the most hot":"hot — короткое слово, с ним не нужен most."}},
+ {s:"For me, Maths is ___ than Physics.",adj:"easy",ok:["easier"],why:"easy кончается на согласная + y → y меняем на i: easier.",errs:{"easyer":"y → i! easy → easIer.","more easy":"easy — двусложное на -y, его сравнивают через -ier: easier.","more easier":"easier уже значит «легче». more лишний."}},
+ {s:"This is ___ film I've ever seen. So boring!",adj:"bad",ok:["the worst"],sup:true,why:"bad — неправильное: bad → worse → the worst.",errs:{"the baddest":"bad — неправильное прилагательное: bad → worse → the worst.","the most bad":"bad — неправильное: the worst.","worse":"worse = «хуже» (сравниваем двух). А здесь «самый плохой из всех» → the worst.","the worse":"«Самый плохой» — the worst (а worse = «хуже»)."}},
+ {s:"My new phone is much ___ than my old one.",adj:"good",ok:["better"],why:"good — неправильное: good → better → the best.",errs:{"gooder":"good — неправильное! good → better → the best.","more good":"good — неправильное: better.","more better":"better уже значит «лучше». more better = «более лучше» 🙈"}},
+ {s:"Who is ___ person in your class?",adj:"funny",ok:["the funniest"],sup:true,why:"«Самый смешной из всего класса» → the + -est. funny: y → i → the funniest.",errs:{"the funnyest":"y → i: the funnIest.","the most funny":"funny — двусложное на -y: the funniest.","the funnier":"funnier = «смешнее» (двух). «Самый смешной» → the funniest.","funniest":"Почти! Забыл(а) the: the funniest."}},
+ {s:"This book is ___ than the film.",adj:"interesting",ok:["more interesting"],why:"interesting — длинное слово (4 слога) → more + прилагательное.",errs:{"interestinger":"Длинные слова не получают -er. Говорим more interesting.","the most interesting":"Здесь сравниваем две вещи (есть than) → сравнительная: more interesting."}},
+ {s:"Moscow is ___ city in Russia.",adj:"big",ok:["the biggest"],sup:true,why:"«Самый большой из всех городов» → the + -est. big: удваиваем g → biggest.",errs:{"the bigest":"big → biGGest: удваиваем последнюю согласную.","the most big":"big — короткое слово: the biggest."}},
+ {s:"Your room is ___ than mine. Mine is a mess!",adj:"tidy",ok:["tidier"],why:"tidy: согласная + y → y меняем на i: tidier.",errs:{"tidyer":"y → i: tidIer.","more tidy":"В учебнике и на экзамене ждут tidier: двусложные на -y → -ier."}},
+ {s:"It's ___ restaurant in town. A pizza costs 5,000 roubles!",adj:"expensive",ok:["the most expensive"],sup:true,why:"expensive — длинное слово → the most + прилагательное.",errs:{"the expensivest":"Длинные слова не получают -est: the most expensive.","the more expensive":"«Самый дорогой» → the most expensive (more = «более»)."}},
+ {s:"My school is ___ from my home than yours.",adj:"far",ok:["farther","further"],why:"far — неправильное: far → farther / further. Подходят оба варианта.",errs:{"farer":"far — неправильное: farther или further.","more far":"far — неправильное: farther / further."}},
+ {s:"The library is ___ than the canteen.",adj:"quiet",ok:["quieter","more quiet"],why:"quiet — одно из двусложных слов, где возможны оба варианта: quieter и more quiet. Чаще говорят quieter.",errs:{"more quieter":"quieter уже значит «тише». more лишний."}}
+];
+function diagForm(a,it){
+  if(it.errs&&it.errs[a])return it.errs[a];
+  const base=it.ok.map(o=>o.replace(/^the /,''));
+  if(it.sup&&base.includes(a))return 'Почти! Забыл(а) <b>the</b>: у превосходной степени почти всегда стоит the.';
+  if(!it.sup&&it.ok.some(o=>'the '+o===a))return 'the здесь не нужен: сравниваем двух (есть than) — это сравнительная степень.';
+  if(/^more /.test(a)&&(it.ok.includes(a.slice(5))||base.includes(a.slice(5))))return 'Двойное сравнение! -er уже значит «более», more не нужен.';
+  if(/^the most /.test(a)&&base.includes(a.slice(9)))return 'Двойная превосходная! -est уже значит «самый», most не нужен.';
+  if(!it.sup&&/^the /.test(a))return 'Здесь есть than — значит, сравниваем двух. Нужна сравнительная степень, без the.';
+  if(it.sup&&!/^the /.test(a))return 'Здесь «самый из всех» — нужна превосходная степень с the.';
+  return 'Не совсем.';
+}
+runner('form',FORM,$('#ex-form'),(it,i,n,next)=>{
+  const host=$('#ex-form');const [p1,p2]=it.s.split('___');
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=header('Задание 1',i,n)+'<p class="q">'+esc(p1)+'<input class="gap" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="ответ"><span class="hint">('+it.adj+')</span> '+esc(p2.trim())+'</p><button class="btn check">Проверить</button>';
+  host.appendChild(c);
+  const inp=c.querySelector('input'),btn=c.querySelector('.check');
+  const go=()=>{
+    const a=norm(inp.value);if(!a){inp.focus();return;}
+    inp.disabled=true;btn.remove();
+    const good=it.ok.includes(a);setScore('form',i,good);
+    inp.classList.add(good?'right':'wrong');
+    const html=good?'✅ <b>Верно!</b> '+it.why:'❌ '+diagForm(a,it)+'<br>Правильно: <b>'+it.ok.join(' / ')+'</b>. '+it.why;
+    feedback(c,good?'ok':'bad',html,it.s.replace('___',it.ok[0]),next);
+  };
+  btn.onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+},'choose','Задание 2 →');
+
+/* ========== ЗАДАНИЕ 2: ВЫБОР ========== */
+const CHOOSE=[
+ {q:"Ann is 1.60 m. Her sister is 1.60 m, too. Ann is ___ her sister.",o:["as tall as","taller than","as tall than"],why:"Рост одинаковый → as + прилагательное + as («такая же высокая, как»).",w:{"taller than":"taller than значило бы, что Ann выше. А рост у них одинаковый.","as tall than":"as … as — это пара. С than она не дружит."}},
+ {q:"My cat is ___ my dog. The dog barks all day!",o:["not as noisy as","noisier than","as noisy as"],why:"Кот тише собаки → not as noisy as = «не такой шумный, как».",w:{"noisier than":"Тогда кот был бы шумнее собаки. Но лает-то собака!","as noisy as":"as noisy as = «такой же шумный». А собака шумнее."}},
+ {q:"Gold is ___ silver.",o:["more expensive than","expensiver than","more expensive as"],why:"expensive — длинное слово → more + прилагательное + than.",w:{"expensiver than":"Длинные слова не получают -er: more expensive.","more expensive as":"После сравнительной степени — than, а не as."}},
+ {q:"It was ___ day of my life!",o:["the best","the most best","the better"],why:"good → better → the best. «Самый лучший» — the best.",w:{"the most best":"best уже значит «самый лучший». most лишний — получается «самый самый лучший» 🙃","the better":"better = «лучше» (сравниваем двух). «Самый лучший» → the best."}},
+ {q:"Winter in Moscow is ___ winter in London.",o:["colder than","more colder than","as cold than"],why:"cold — короткое слово: colder than.",w:{"more colder than":"Двойное сравнение: colder уже значит «холоднее».","as cold than":"as … as — пара. Либо colder than, либо as cold as."}},
+ {q:"Russia is ___ country in the world.",o:["the largest","the most large","larger"],why:"«Самая большая из всех стран» → the largest. large кончается на -e → просто + st.",w:{"the most large":"large — короткое слово: the largest.","larger":"larger = «больше» (двух). Здесь «самая большая в мире» → the largest."}},
+ {q:"Walking isn't ___ running.",o:["as fast as","as faster as","fast as"],why:"not as + обычная форма прилагательного + as.",w:{"as faster as":"Внутри as … as — обычная форма: as fast as, не faster.","fast as":"Потерялся первый as! Правильно: as fast as."}},
+ {q:"This is ___ question in the test.",o:["the most difficult","the difficultest","the more difficult"],why:"difficult — длинное слово → the most + прилагательное.",w:{"the difficultest":"Длинным словам -est не положено: the most difficult.","the more difficult":"«Самый трудный» → the most difficult."}},
+ {q:"My English is ___ it was last year.",o:["better than","gooder than","more good than"],why:"good — неправильное: good → better → the best.",w:{"gooder than":"good — неправильное: better.","more good than":"good — неправильное: better."}},
+ {q:"Tom is 15. His friend is 15, too. Tom is ___ his friend.",o:["as old as","older than","not as old as"],why:"Возраст одинаковый → as old as.",w:{"older than":"Тогда Том был бы старше. Но им обоим по 15.","not as old as":"Тогда Том был бы младше. А возраст одинаковый."}},
+ {q:"Which planet is ___: Mars, Venus or Jupiter?",o:["the biggest","bigger","the most big"],why:"Выбираем из трёх → превосходная степень: the biggest. (Это Юпитер 🪐)",w:{"bigger":"Выбираем из трёх, а не из двух → нужна превосходная: the biggest.","the most big":"big — короткое слово: the biggest."}},
+ {q:"Cats are ___ dogs.",o:["quieter than","more quieter than","as quieter as"],why:"quiet → quieter than.",w:{"more quieter than":"Двойное сравнение: quieter уже значит «тише».","as quieter as":"Внутри as … as — обычная форма: as quiet as."}}
+];
+runner('choose',CHOOSE,$('#ex-choose'),(it,i,n,next)=>{
+  const host=$('#ex-choose');const right=it.o[0];
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=header('Задание 2',i,n)+'<p class="q">'+esc(it.q).replace('___','<b>______</b>')+'</p>'+shuffle(it.o).map(o=>'<button class="opt">'+esc(o)+'</button>').join('');
+  host.appendChild(c);
+  c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const pick=b.textContent,good=pick===right;
+    c.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===right)x.classList.add('right');});
+    if(!good)b.classList.add('wrong');
+    setScore('choose',i,good);
+    const html=good?'✅ <b>Верно!</b> '+it.why:'❌ '+it.w[pick]+'<br>Правильно: <b>'+right+'</b>. '+it.why;
+    feedback(c,good?'ok':'bad',html,it.q.replace('___',right),next);
+  });
+},'para','Задание 3 →');
+
+/* ========== ЗАДАНИЕ 3: ПЕРЕФРАЗ ========== */
+const PARA=[
+ {first:"A bike is slower than a car.",word:"fast",a:"A bike",b:"a car.",ok:["is not as fast as"],show:"isn't as fast as",full:"A bike isn't as fast as a car.",subj:"A bike = it → <b>is</b>",ru:"Велосипед не такой быстрый, как машина."},
+ {first:"Kate is 1.50 m. Lisa is 1.50 m, too.",word:"tall",a:"Kate",b:"Lisa.",ok:["is as tall as"],show:"is as tall as",full:"Kate is as tall as Lisa.",subj:"Kate = she → <b>is</b>",ru:"Кейт такого же роста, как Лиза."},
+ {first:"Spring is colder than summer.",word:"warm",a:"Spring",b:"summer.",ok:["is not as warm as"],show:"isn't as warm as",full:"Spring isn't as warm as summer.",subj:"Spring = it → <b>is</b>",ru:"Весна не такая тёплая, как лето."},
+ {first:"These jeans cost 3,000 roubles. That T-shirt costs 3,000 roubles, too.",word:"expensive",a:"The jeans",b:"the T-shirt.",ok:["are as expensive as"],show:"are as expensive as",full:"The jeans are as expensive as the T-shirt.",subj:"The jeans = they (jeans в английском всегда множественное число!) → <b>are</b>",ru:"Джинсы такие же дорогие, как футболка."},
+ {first:"For me, chess is more boring than football.",word:"interesting",a:"For me, chess",b:"football.",ok:["is not as interesting as"],show:"isn't as interesting as",full:"For me, chess isn't as interesting as football.",subj:"chess = it → <b>is</b>",ru:"Для меня шахматы не такие интересные, как футбол."},
+ {first:"My grandparents are older than my parents.",word:"young",a:"My grandparents",b:"my parents.",ok:["are not as young as"],show:"aren't as young as",full:"My grandparents aren't as young as my parents.",subj:"My grandparents = they → <b>are</b>",ru:"Бабушка с дедушкой не такие молодые, как родители."},
+ {first:"Physics is more difficult than English.",word:"easy",a:"Physics",b:"English.",ok:["is not as easy as"],show:"isn't as easy as",full:"Physics isn't as easy as English.",subj:"Physics = it (одна наука, хоть и на -s) → <b>is</b>",ru:"Физика не такая лёгкая, как английский."},
+ {first:"I'm quieter than my sister.",word:"loud",a:"I",b:"my sister.",ok:["am not as loud as"],show:"'m not as loud as  (I'm not = I am not)",full:"I'm not as loud as my sister.",subj:"I → <b>am</b>",ru:"Я не такой громкий, как моя сестра."}
+];
+function diagPara(raw,a,it){
+  const r=raw.toLowerCase().replace(/[’‘`´]/g,"'");
+  if(/\bamn'?t\b|\bain'?t\b/.test(r))return{msg:"<b>amn't</b> не существует, а <b>ain't</b> — сленг из песен. Правильно: <b>I'm not</b> / <b>I am not</b>."};
+  if(/\bless\b/.test(a))return{msg:"По смыслу похоже, но тренируем <b>not as … as</b>. Попробуй через него."};
+  const beRe=/^(am|is|are) /;
+  if(it.ok.some(o=>o.replace(beRe,'')===a))return{troll:true,msg:"🚨 <b>TO BE СНОВА СБЕЖАЛ!</b> «"+esc(it.a)+" "+esc(a)+"…» — это пещерный английский 🦣. Подлежащее: "+it.subj+"."};
+  if(it.ok.some(o=>['am','is','are'].some(f=>{const v=o.replace(beRe,f+' ');return v!==o&&v===a;})))return{msg:"TO BE на месте 👍, но форма не та. "+it.subj+"."};
+  if(/\bas [a-z]+ than\b/.test(a))return{msg:"as … as — это пара. Второе слово тоже <b>as</b>, а не than."};
+  if(/\bas (more [a-z]+|[a-z]+er|[a-z]+ier) as\b/.test(a))return{msg:"Внутри as … as — обычная форма прилагательного: <b>"+it.word+"</b>, а не сравнительная."};
+  if(!a.includes(it.word))return{msg:"Используй слово в скобках: <b>"+it.word+"</b>."};
+  const needNot=/\bnot\b/.test(it.ok[0]);
+  if(needNot&&!/\bnot\b/.test(a))return{msg:"Смысл перевернулся! Здесь нужно <b>not</b>: not as "+it.word+" as."};
+  if(!needNot&&/\bnot\b/.test(a))return{msg:"Здесь всё одинаковое, поэтому not не нужен: as "+it.word+" as."};
+  if(/\bnot (am|is|are)\b/.test(a))return{msg:"Порядок слов: сначала TO BE, потом not → is not / isn't."};
+  return{msg:"Не совсем."};
+}
+runner('para',PARA,$('#ex-para'),(it,i,n,next)=>{
+  const host=$('#ex-para');
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=header('Задание 3',i,n)+'<div class="first">'+esc(it.first)+' <span class="hint">('+it.word+')</span></div><p class="q">'+esc(it.a)+'<input class="gap" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="ответ">'+esc(it.b)+'</p><button class="btn check">Проверить</button>';
+  host.appendChild(c);
+  const inp=c.querySelector('input'),btn=c.querySelector('.check');
+  const go=()=>{
+    const raw=inp.value,a=norm(raw);if(!a){inp.focus();return;}
+    inp.disabled=true;btn.remove();
+    const good=it.ok.includes(a);setScore('para',i,good);
+    inp.classList.add(good?'right':'wrong');
+    let kind='ok',html;
+    if(good)html='✅ <b>Верно!</b> '+it.subj+'.<br>Перевод: '+it.ru;
+    else{const d=diagPara(raw,a,it);kind=d.troll?'troll':'bad';if(d.troll)beEscaped();
+      html=(d.troll?'':'❌ ')+d.msg+'<br>Правильно: <b>'+esc(it.show)+'</b>.<br>Перевод: '+it.ru;}
+    feedback(c,kind,html,it.full,next);
+  };
+  btn.onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+},'tobe','😤 К глаголу TO BE →');
+
+/* ========== TO BE: ПЕЩЕРНЫЙ ЧЕЛОВЕК ========== */
+const UGG=[
+ {w:["The","mammoth","bigger","than","the","tiger."],slot:2,be:"is",why:"The mammoth = it → is.",joke:"И Угг прав: мамонт и правда больше тигра 🦣"},
+ {w:["I","the","strongest","man","in","my","cave."],slot:1,be:"am",why:"I → am. Только am, и никак иначе.",joke:"Угг скромностью не страдает 💪"},
+ {w:["My","brothers","not","as","clever","as","me."],slot:2,be:"are",why:"My brothers = they → are. TO BE стоит ПЕРЕД not: are not = aren't.",joke:"Братья Угга с этим не согласны."},
+ {w:["This","stone","heavier","than","that","stone."],slot:2,be:"is",why:"This stone = it → is.",joke:"Угг проверял. Лично. Ногой 🪨"},
+ {w:["You","the","funniest","caveman","in","the","world."],slot:1,be:"are",why:"You → are (и «ты», и «вы» — всегда are).",joke:"Угг делает комплимент. Редкий случай."},
+ {w:["We","hungrier","than","the","dinosaurs."],slot:1,be:"are",why:"We → are.",joke:"Угг, динозавры вымерли за 65 миллионов лет до тебя 🙄"},
+ {w:["My","cave","as","cold","as","the","river."],slot:2,be:"is",why:"My cave = it → is. as cold as = такая же холодная, как.",joke:"Угг, может, пора изобрести печку?"},
+ {w:["I","not","as","fast","as","a","rabbit."],slot:1,be:"am",why:"I → am. Сначала am, потом not: I am not = I'm not.",joke:"Поэтому Угг сегодня без ужина 🐇"}
+];
+runner('be',UGG,$('#ugg'),(it,i,n,next)=>{
+  const host=$('#ugg');
+  const c=document.createElement('div');c.className='card';
+  let h='';it.w.forEach((w,k)=>{if(k>0)h+='<button class="slot" data-k="'+k+'" aria-label="сюда">＋</button>';h+='<span class="w">'+esc(w)+'</span>';});
+  c.innerHTML=header('Угг',i,n)+'<div class="ex">🧔 Угг говорит:</div><div class="cave">'+h+'</div><div class="step"></div>';
+  host.appendChild(c);
+  const step=c.querySelector('.step');let slotOk=true;
+  const full=it.w.slice(0,it.slot).join(' ')+' '+it.be+' '+it.w.slice(it.slot).join(' ');
+  c.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{
+    const k=+s.dataset.k;slotOk=k===it.slot;
+    c.querySelectorAll('.slot').forEach(x=>x.disabled=true);
+    const target=c.querySelector('.slot[data-k="'+it.slot+'"]');target.classList.add('hit');target.textContent='?';
+    if(!slotOk){s.classList.add('miss');step.innerHTML='<div class="fb bad">❌ Не здесь. TO BE стоит сразу после того, <b>кто / что</b> (подлежащего): '+esc(it.w.slice(0,it.slot).join(' '))+' <b>+ TO BE</b> …<br>Место отмечено зелёным. Теперь выбери форму:</div>';}
+    else step.innerHTML='<div class="fb ok">✅ Нашёл(шла) место! Какая форма?</div>';
+    step.insertAdjacentHTML('beforeend','<div class="beopts">'+['am','is','are'].map(f=>'<button class="opt">'+f+'</button>').join('')+'</div>');
+    step.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const f=b.textContent,formOk=f===it.be,good=slotOk&&formOk;
+      step.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===it.be)x.classList.add('right');});
+      if(!formOk)b.classList.add('wrong');
+      target.textContent=it.be;
+      setScore('be',i,good);
+      const html=(formOk?'✅ <b>'+it.be+'</b> — верно! ':'❌ Форма не та. ')+it.why+(good?'':'<br><i>Балл — только если и место, и форма с первого раза.</i>')+'<br>'+it.joke;
+      feedback(step,good?'ok':'bad',html,full,next);
+    });
+  });
+},null,'');
+
+function showOath(){
+  const o=$('#oath');
+  o.innerHTML='<div class="card letter"><div class="lhead">🖐 КЛЯТВА ГРУППЫ B1</div><p class="oath">I am a B1 student.<br>My English is better than yesterday.<br>I am not as forgetful as Ugg.<br>TO BE is the most important verb, and I will never forget it!</p><p class="ex">Я ученик B1. Мой английский лучше, чем вчера. Я не такой забывчивый, как Угг. TO BE — самый важный глагол, и я никогда его не забуду!</p><div class="row" style="justify-content:flex-start"><button class="btn ghost" id="oathSay">🔊 Послушать</button><button class="btn be" id="oathBtn">Клянусь!</button></div><div id="oathRes"></div></div>';
+  $('#oathSay').onclick=()=>speak("I am a B1 student. My English is better than yesterday. I am not as forgetful as Ugg. TO BE is the most important verb, and I will never forget it!");
+  $('#oathBtn').onclick=()=>{$('#oathRes').innerHTML='<div class="fb troll">😤 → 🙂 TO BE принял клятву. <b>Но он следит.</b> Каждый раз, когда скажешь «He taller» без is, где-то плачет один глагол.</div>';$('#oathBtn').disabled=true;};
+}
+</script>
+</body>
+</html>
