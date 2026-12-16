@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparative adverbs · B1</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#fff; --ink:#1f2937; --muted:#6b7280;
+    --accent:#4f46e5; --accent-soft:#eef2ff;
+    --ok:#15803d; --ok-bg:#ecfdf5; --bad:#b91c1c; --bad-bg:#fef2f2;
+    --line:#e5e7eb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--accent);color:#fff;padding:22px 16px 18px;text-align:center}
+  header h1{margin:0;font-size:1.6rem}
+  header p{margin:6px 0 0;opacity:.9}
+  .score-total{display:inline-block;margin-top:10px;background:rgba(255,255,255,.18);padding:4px 14px;border-radius:999px;font-weight:600}
+  nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:14px 10px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+  nav button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:999px;font-size:.95rem;cursor:pointer}
+  nav button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  main{max-width:780px;margin:0 auto;padding:16px}
+  .ex{display:none}
+  .ex.active{display:block}
+  .ex-head{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+  .ex-head h2{margin:0 0 4px;font-size:1.2rem}
+  .ex-head .ru{color:var(--muted);font-size:.93rem}
+  .ex-head .bar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap}
+  .ex-score{font-weight:600;color:var(--accent)}
+  .reset{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--muted)}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+  .item .q{font-size:1.07rem}
+  .item .num{color:var(--accent);font-weight:700;margin-right:6px}
+  .item u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--accent);font-weight:600}
+  .gap{display:inline-block;min-width:70px;border-bottom:2px dashed var(--muted);margin:0 3px}
+  .hint{color:var(--muted);font-style:italic}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .opt{border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:10px;font-size:1rem;cursor:pointer}
+  .opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+  .opt.right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+  .opt:disabled{cursor:default}
+  input[type=text]{font-size:1rem;padding:8px 12px;border:1px solid var(--line);border-radius:10px;min-width:200px;flex:1;max-width:320px}
+  input[type=text].right{border-color:var(--ok);background:var(--ok-bg)}
+  input[type=text].wrong{border-color:var(--bad);background:var(--bad-bg)}
+  .check{background:var(--accent);color:#fff;border:none;padding:9px 16px;border-radius:10px;font-size:1rem;cursor:pointer}
+  .check:disabled{opacity:.4;cursor:default}
+  .fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.95rem;display:none}
+  .fb.show{display:block}
+  .fb.ok{background:var(--ok-bg);color:#14532d;border-left:4px solid var(--ok)}
+  .fb.no{background:var(--bad-bg);color:#7f1d1d;border-left:4px solid var(--bad)}
+  .fb b{display:block;margin-bottom:2px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Comparative adverbs</h1>
+  <p>B1 · Наречия в сравнительной степени и «прилагательное или наречие?»</p>
+  <div class="score-total">Всего: <span id="total">0 / 0</span></div>
+</header>
+
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>После каждого ответа появится комментарий. Кнопка «Заново» сбрасывает упражнение.</footer>
+
+<script>
+/* ---------- DATA ---------- */
+const EXERCISES = [
+{
+  id:"ex1", tab:"1 · ADJ or ADV?", type:"choice",
+  title:"1. Mark the underlined words ADJ (adjective) or ADV (adverb).",
+  ru:"Подчёркнутое слово — прилагательное (описывает существительное / стоит после be, look, sound…) или наречие (описывает действие)?",
+  items:[
+    {q:"She is a <u>better</u> swimmer than me.", opts:["ADJ","ADV"], a:"ADJ",
+     c:"<i>better</i> описывает существительное <i>swimmer</i> (какой пловец?) → это прилагательное (good – better)."},
+    {q:"She swims <u>better</u> than me.", opts:["ADJ","ADV"], a:"ADV",
+     c:"<i>better</i> описывает глагол <i>swims</i> (как плавает?) → это наречие (well – better). Форма та же, что и у прилагательного, но роль другая."},
+    {q:"This exercise is <u>harder</u> than the last one.", opts:["ADJ","ADV"], a:"ADJ",
+     c:"После <i>is</i> слово описывает само упражнение (какое оно?) → прилагательное (hard – harder)."},
+    {q:"You need to work <u>harder</u>.", opts:["ADJ","ADV"], a:"ADV",
+     c:"<i>harder</i> описывает действие <i>work</i> (как работать?) → наречие. Наречие <i>hard</i> не получает -ly, а сравнительная степень — <i>harder</i>."},
+    {q:"My dad drives <u>more carefully</u> than my mum.", opts:["ADJ","ADV"], a:"ADV",
+     c:"<i>more carefully</i> отвечает на вопрос «как водит?» и описывает глагол <i>drives</i> → наречие. Подсказка: окончание -ly."},
+    {q:"My dad is a <u>more careful</u> driver than my mum.", opts:["ADJ","ADV"], a:"ADJ",
+     c:"<i>more careful</i> описывает существительное <i>driver</i> (какой водитель?) → прилагательное."},
+    {q:"The train was <u>faster</u> than the bus.", opts:["ADJ","ADV"], a:"ADJ",
+     c:"После глагола <i>was</i> описываем сам поезд (какой?) → прилагательное (fast – faster)."},
+    {q:"The train went <u>faster</u> than the bus.", opts:["ADJ","ADV"], a:"ADV",
+     c:"Теперь <i>faster</i> описывает действие <i>went</i> (как ехал?) → наречие. У <i>fast</i> форма прилагательного и наречия совпадает."},
+    {q:"Kate arrived <u>later</u> than everyone else.", opts:["ADJ","ADV"], a:"ADV",
+     c:"<i>later</i> описывает действие <i>arrived</i> (когда пришла?) → наречие (late – later)."},
+    {q:"Your idea sounds <u>better</u> than mine.", opts:["ADJ","ADV"], a:"ADJ",
+     c:"Ловушка! После глаголов-связок <i>sound, look, seem, feel, smell, taste</i> ставим <b>прилагательное</b>: мы описываем саму идею (какая она?), а не действие."},
+    {q:"He answered the question <u>more easily</u> than I did.", opts:["ADJ","ADV"], a:"ADV",
+     c:"<i>more easily</i> описывает, <b>как</b> он ответил → наречие (easily – more easily)."},
+    {q:"You look <u>happier</u> today.", opts:["ADJ","ADV"], a:"ADJ",
+     c:"<i>look</i> здесь значит «выглядеть» — это глагол-связка, после него прилагательное: ты (какой?) счастливее → <i>happier</i>."}
+  ]
+},
+{
+  id:"ex2", tab:"2 · Make the adverb", type:"input",
+  title:"2. Complete the sentences with the comparative adverb of the words in brackets.",
+  ru:"Образуйте наречие в сравнительной степени от слова в скобках. Пример: He talks to adults <b>more politely</b> (polite) than you.",
+  items:[
+    {q:"Ben always gets up ___ (early) than his sister.", a:["earlier"],
+     c:"<i>early</i> — исключение: хотя в нём два слога, сравнительная степень образуется через -er: <i>earlier</i> (y → i).",
+     w:{"more early":"«more early» — ошибка: у <i>early</i> форма <i>earlier</i>.", "earlyer":"Не забудь: y меняется на i → <i>earlier</i>."}},
+    {q:"Lucy plays the piano ___ (good) than her brother.", a:["better"],
+     c:"Наречие от <i>good</i> — <i>well</i>, а его сравнительная степень неправильная: <b>well → better</b>.",
+     w:{"more well":"<i>more well</i> не говорят: well → <b>better</b>.", "gooder":"Такой формы нет: well → <b>better</b>.", "more good":"Такой формы нет: well → <b>better</b>.", "more better":"Нельзя соединять more и сравнительную форму: просто <b>better</b>."}},
+    {q:"I sang ___ (bad) than anyone at the concert.", a:["worse"],
+     c:"<i>badly</i> — неправильное наречие: <b>badly → worse</b>.",
+     w:{"more badly":"Стандартная форма — <b>worse</b> (badly → worse).", "badder":"Такой формы нет: badly → <b>worse</b>.", "more bad":"Такой формы нет: badly → <b>worse</b>."}},
+    {q:"You should check your answers ___ (careful).", a:["more carefully"],
+     c:"careful → наречие <i>carefully</i> → длинное наречие на -ly, поэтому <b>more carefully</b>.",
+     w:{"more careful":"<i>more careful</i> — это прилагательное. Здесь описываем действие <i>check</i> → нужно наречие: <b>more carefully</b>.", "carefullier":"У наречий на -ly сравнительная степень только через more: <b>more carefully</b>."}},
+    {q:"If you train ___ (hard), you'll win next time.", a:["harder"],
+     c:"Наречие <i>hard</i> совпадает с прилагательным, сравнительная степень — <b>harder</b>.",
+     w:{"more hardly":"Осторожно: <i>hardly</i> значит «едва, почти не». Наречие от hard — <i>hard</i>, а сравнительная степень — <b>harder</b>.", "hardly":"<i>hardly</i> значит «едва, почти не» — совсем другое слово. Правильно: <b>harder</b>.", "more hard":"Короткое наречие → -er: <b>harder</b>."}},
+    {q:"My new laptop works ___ (fast) than the old one.", a:["faster"],
+     c:"<i>fast</i> — и прилагательное, и наречие (слова <i>fastly</i> не существует). Сравнительная степень — <b>faster</b>.",
+     w:{"more fast":"Короткое наречие → -er: <b>faster</b>.", "more fastly":"Слова <i>fastly</i> нет. Правильно: <b>faster</b>."}},
+    {q:"With a dictionary I can read English texts ___ (easy).", a:["more easily"],
+     c:"easy → наречие <i>easily</i> → <b>more easily</b>. Описываем, как я читаю, поэтому нужно наречие.",
+     w:{"easier":"<i>easier</i> — это прилагательное (The text is easier). Описываем действие <i>read</i> → <b>more easily</b>.", "more easy":"Нужно наречие: easy → easily → <b>more easily</b>."}},
+    {q:"On Saturdays I go to bed ___ (late) than on weekdays.", a:["later"],
+     c:"<i>late</i> — короткое наречие (без -ly) → <b>later</b>.",
+     w:{"more late":"Короткое наречие → -er: <b>later</b>.", "lately":"<i>lately</i> значит «в последнее время» — это другое слово. Правильно: <b>later</b>.", "more lately":"<i>lately</i> значит «в последнее время». Правильно: <b>later</b>."}},
+    {q:"Anna dances ___ (beautiful) than the other girls in her class.", a:["more beautifully"],
+     c:"beautiful → <i>beautifully</i> → <b>more beautifully</b>. Описываем, <b>как</b> она танцует.",
+     w:{"more beautiful":"<i>more beautiful</i> — прилагательное (Anna is more beautiful). Здесь глагол dances → <b>more beautifully</b>."}},
+    {q:"Mark can throw the ball ___ (far) than me.", a:["farther","further"],
+     c:"<i>far</i> — неправильное наречие: <b>farther</b> или <b>further</b> (о расстоянии подходят оба варианта).",
+     w:{"farer":"Такой формы нет: <b>farther / further</b>.", "more far":"Такой формы нет: <b>farther / further</b>."}},
+    {q:"You need to take your homework ___ (serious).", a:["more seriously"],
+     c:"serious → <i>seriously</i> → <b>more seriously</b>. Выражение <i>take something seriously</i> — «относиться серьёзно».",
+     w:{"more serious":"Нужно наречие (как относиться?): <b>more seriously</b>."}},
+    {q:"Our new teacher explains things ___ (patient) than the old one.", a:["more patiently"],
+     c:"patient → <i>patiently</i> → <b>more patiently</b>. Описываем, как учитель объясняет.",
+     w:{"more patient":"<i>more patient</i> — прилагательное (She is more patient). Здесь глагол explains → <b>more patiently</b>."}}
+  ]
+},
+{
+  id:"ex3", tab:"3 · Choose", type:"choice",
+  title:"3. Choose the correct option: adjective or adverb?",
+  ru:"Выберите правильный вариант. Спросите себя: описываем предмет/человека (какой?) или действие (как?).",
+  items:[
+    {q:"This book is ___ than the film.", opts:["more interesting","more interestingly"], a:"more interesting",
+     c:"После <i>is</i> описываем книгу (какая?) → прилагательное <b>more interesting</b>."},
+    {q:"She explained the rule ___ than the teacher.", opts:["more clear","more clearly"], a:"more clearly",
+     c:"Описываем действие <i>explained</i> (как объяснила?) → наречие <b>more clearly</b>."},
+    {q:"Tom is ___ than his friends.", opts:["more polite","more politely"], a:"more polite",
+     c:"После <i>is</i> описываем самого Тома (какой?) → прилагательное <b>more polite</b>."},
+    {q:"Tom always answers ___ than his friends.", opts:["more polite","more politely"], a:"more politely",
+     c:"Описываем действие <i>answers</i> (как отвечает?) → наречие <b>more politely</b>."},
+    {q:"The second test was ___ than the first one.", opts:["easier","more easily"], a:"easier",
+     c:"<i>was</i> + описание теста (какой?) → прилагательное <b>easier</b> (easy – easier)."},
+    {q:"I did the second test ___ than the first one.", opts:["easier","more easily"], a:"more easily",
+     c:"Описываем, <b>как</b> я сделал тест → наречие <b>more easily</b>."},
+    {q:"The soup smells ___ than yesterday.", opts:["nicer","more nicely"], a:"nicer",
+     c:"<i>smell</i> здесь — глагол-связка («пахнет»), после него прилагательное: суп (какой?) → <b>nicer</b>."},
+    {q:"Please drive ___. The roads are icy.", opts:["more careful","more carefully"], a:"more carefully",
+     c:"Описываем действие <i>drive</i> (как ехать?) → наречие <b>more carefully</b>."},
+    {q:"Grandma looks ___ today.", opts:["happier","more happily"], a:"happier",
+     c:"<i>look</i> = «выглядеть» — глагол-связка → прилагательное <b>happier</b>."},
+    {q:"The children played ___ after lunch.", opts:["happier","more happily"], a:"more happily",
+     c:"Описываем действие <i>played</i> (как играли?) → наречие <b>more happily</b>."},
+    {q:"Our team played ___ than last week.", opts:["worse","more bad","more badly"], a:"worse",
+     c:"Описываем действие <i>played</i> → наречие <i>badly</i>, его сравнительная степень неправильная: <b>worse</b>."},
+    {q:"Their song sounds ___ than ours.", opts:["more beautiful","more beautifully"], a:"more beautiful",
+     c:"<i>sound</i> = «звучать» — глагол-связка → прилагательное <b>more beautiful</b>."}
+  ]
+},
+{
+  id:"ex4", tab:"4 · ADJ or ADV? Write", type:"input",
+  title:"4. Write the correct comparative form: adjective or adverb?",
+  ru:"Сначала решите, нужно прилагательное или наречие, потом образуйте сравнительную степень от слова в скобках.",
+  items:[
+    {q:"My bike is ___ (fast) than yours.", a:["faster"],
+     c:"После <i>is</i> описываем велосипед → прилагательное: <b>faster</b>.",
+     w:{"more fast":"Короткое слово → -er: <b>faster</b>."}},
+    {q:"Kate writes ___ (neat) than me.", a:["more neatly"],
+     c:"Описываем действие <i>writes</i> (как пишет?) → наречие: neat → neatly → <b>more neatly</b>.",
+     w:{"neater":"<i>neater</i> — прилагательное (Her handwriting is neater). Здесь глагол writes → <b>more neatly</b>.", "more neat":"Нужно наречие: <b>more neatly</b>."}},
+    {q:"This chair is ___ (comfortable) than that one.", a:["more comfortable"],
+     c:"После <i>is</i> описываем стул (какой?) → прилагательное: <b>more comfortable</b>.",
+     w:{"more comfortably":"После <i>is</i> нужно прилагательное: <b>more comfortable</b>.", "comfortabler":"Длинное прилагательное → more: <b>more comfortable</b>."}},
+    {q:"Lily sings ___ (good) than her sister.", a:["better"],
+     c:"Описываем действие <i>sings</i> → наречие well → <b>better</b>.",
+     w:{"more well":"well → <b>better</b>.", "more good":"Такой формы нет: <b>better</b>.", "gooder":"Такой формы нет: <b>better</b>."}},
+    {q:"Lily is a ___ (good) singer than her sister.", a:["better"],
+     c:"Описываем существительное <i>singer</i> → прилагательное good → <b>better</b>. Форма та же, что в предыдущем предложении, но роль другая!",
+     w:{"more good":"good → <b>better</b>.", "gooder":"good → <b>better</b>."}},
+    {q:"The questions in this test are ___ (difficult) than in the last one.", a:["more difficult"],
+     c:"После <i>are</i> описываем вопросы (какие?) → прилагательное: <b>more difficult</b>.",
+     w:{"more difficultly":"После <i>are</i> нужно прилагательное: <b>more difficult</b>.", "difficulter":"Длинное прилагательное → more: <b>more difficult</b>."}},
+    {q:"Please close the door ___ (gentle). The baby is sleeping.", a:["more gently"],
+     c:"Описываем действие <i>close</i> (как закрыть?) → наречие: gentle → <i>gently</i> (-le → -ly) → <b>more gently</b>.",
+     w:{"more gentle":"Нужно наречие: <b>more gently</b>.", "gentler":"<i>gentler</i> — прилагательное. Здесь описываем действие → <b>more gently</b>.", "more gentlely":"Слова на -le: убираем e и добавляем y → gently → <b>more gently</b>."}},
+    {q:"The weather was ___ (bad) than we expected.", a:["worse"],
+     c:"После <i>was</i> описываем погоду → прилагательное bad → <b>worse</b>.",
+     w:{"more bad":"Неправильная форма: bad → <b>worse</b>.", "badder":"Такой формы нет: <b>worse</b>.", "more badly":"После <i>was</i> нужно прилагательное: bad → <b>worse</b>."}},
+    {q:"My cousin works ___ (hard) than anyone in his office.", a:["harder"],
+     c:"Описываем действие <i>works</i> → наречие hard → <b>harder</b>.",
+     w:{"more hardly":"<i>hardly</i> — «едва, почти не». Правильно: <b>harder</b>.", "hardly":"<i>hardly</i> — «едва, почти не». Правильно: <b>harder</b>.", "more hard":"Короткое слово → -er: <b>harder</b>."}},
+    {q:"Max felt ___ (nervous) before the exam than his friends.", a:["more nervous"],
+     c:"<i>feel</i> — глагол-связка («чувствовать себя»), после него прилагательное: <b>more nervous</b>.",
+     w:{"more nervously":"После <i>felt</i> (чувствовал себя) нужно прилагательное: <b>more nervous</b>."}},
+    {q:"Max answered the questions ___ (nervous) than his friends.", a:["more nervously"],
+     c:"Описываем действие <i>answered</i> (как отвечал?) → наречие: <b>more nervously</b>.",
+     w:{"more nervous":"Здесь описываем действие <i>answered</i> → нужно наречие: <b>more nervously</b>."}},
+    {q:"Your new haircut looks ___ (nice) than the old one.", a:["nicer"],
+     c:"<i>look</i> = «выглядеть» — глагол-связка → прилагательное: nice → <b>nicer</b>.",
+     w:{"more nicely":"После <i>looks</i> (выглядит) нужно прилагательное: <b>nicer</b>.", "more nice":"Короткое прилагательное → -er: <b>nicer</b>."}}
+  ]
+}
+];
+
+/* ---------- STATE ---------- */
+const state = {}; // state[exId][i] = true/false (first answer)
+EXERCISES.forEach(ex => state[ex.id] = {});
+
+const norm = s => s.toLowerCase().replace(/[.!?,]/g,"").replace(/\s+/g," ").trim();
+
+/* ---------- RENDER ---------- */
+const nav = document.getElementById("nav");
+const main = document.getElementById("main");
+
+function showTab(id){
+  document.querySelectorAll(".ex").forEach(e=>e.classList.toggle("active", e.id===id));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active", b.dataset.id===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function sentenceHTML(q){
+  return q.replace("___",'<span class="gap"></span>')
+          .replace(/\(([^)]+)\)/, '<span class="hint">($1)</span>');
+}
+
+function updateScores(){
+  let tot=0, done=0;
+  EXERCISES.forEach(ex=>{
+    const s = state[ex.id];
+    const right = Object.values(s).filter(Boolean).length;
+    const answered = Object.keys(s).length;
+    document.getElementById("score-"+ex.id).textContent =
+      `Правильно: ${right} из ${ex.items.length}` + (answered===ex.items.length ? " — упражнение выполнено!" : "");
+    tot += right; done += ex.items.length;
+  });
+  document.getElementById("total").textContent = `${tot} / ${done}`;
+}
+
+function feedback(el, ok, correctText, comment, extra){
+  el.className = "fb show " + (ok ? "ok" : "no");
+  el.innerHTML = ok
+    ? `<b>✓ Верно!</b>${comment}`
+    : `<b>✗ Не совсем. Правильный ответ: ${correctText}</b>${extra ? extra+" " : ""}${comment}`;
+}
+
+function buildExercise(ex){
+  const btn = document.createElement("button");
+  btn.textContent = ex.tab; btn.dataset.id = ex.id;
+  btn.onclick = () => showTab(ex.id);
+  nav.appendChild(btn);
+
+  const sec = document.createElement("section");
+  sec.className = "ex"; sec.id = ex.id;
+  sec.innerHTML = `
+    <div class="ex-head">
+      <h2>${ex.title}</h2>
+      <div class="ru">${ex.ru}</div>
+      <div class="bar"><span class="ex-score" id="score-${ex.id}"></span>
+      <button class="reset">↺ Заново</button></div>
+    </div>`;
+  sec.querySelector(".reset").onclick = () => { state[ex.id] = {}; renderItems(ex, list); updateScores(); };
+  const list = document.createElement("div");
+  sec.appendChild(list);
+  main.appendChild(sec);
+  renderItems(ex, list);
+}
+
+function renderItems(ex, list){
+  list.innerHTML = "";
+  ex.items.forEach((it, i) => {
+    const box = document.createElement("div");
+    box.className = "item";
+    const qhtml = ex.type==="input" ? sentenceHTML(it.q) : it.q.replace("___",'<span class="gap"></span>');
+    box.innerHTML = `<div class="q"><span class="num">${i+1}</span>${qhtml}</div><div class="controls"></div><div class="fb"></div>`;
+    const ctr = box.querySelector(".controls");
+    const fb = box.querySelector(".fb");
+
+    if(ex.type==="choice"){
+      it.opts.forEach(o=>{
+        const b = document.createElement("button");
+        b.className = "opt"; b.textContent = o;
+        b.onclick = () => {
+          const ok = o===it.a;
+          ctr.querySelectorAll(".opt").forEach(x=>{
+            x.disabled = true;
+            if(x.textContent===it.a) x.classList.add("right");
+            else if(x===b) x.classList.add("wrong");
+          });
+          state[ex.id][i] = ok;
+          feedback(fb, ok, it.a, it.c);
+          updateScores();
+        };
+        ctr.appendChild(b);
+      });
+    } else {
+      const inp = document.createElement("input");
+      inp.type="text"; inp.placeholder="Ваш ответ…"; inp.autocomplete="off";
+      inp.setAttribute("autocapitalize","off"); inp.setAttribute("spellcheck","false");
+      const chk = document.createElement("button");
+      chk.className="check"; chk.textContent="Проверить";
+      const doCheck = () => {
+        const v = norm(inp.value);
+        if(!v){ inp.focus(); return; }
+        const ok = it.a.includes(v);
+        inp.disabled = true; chk.disabled = true;
+        inp.classList.add(ok ? "right" : "wrong");
+        state[ex.id][i] = ok;
+        const extra = !ok && it.w && it.w[v] ? it.w[v] : "";
+        feedback(fb, ok, it.a.join(" / "), it.c, extra);
+        updateScores();
+      };
+      chk.onclick = doCheck;
+      inp.addEventListener("keydown", e => { if(e.key==="Enter") doCheck(); });
+      ctr.appendChild(inp); ctr.appendChild(chk);
+    }
+    list.appendChild(box);
+  });
+}
+
+EXERCISES.forEach(buildExercise);
+showTab(EXERCISES[0].id);
+updateScores();
+</script>
+</body>
+</html>
